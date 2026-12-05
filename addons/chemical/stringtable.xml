@@ -99,6 +99,14 @@
             <Dutch>JCAD Chemische detector</Dutch>
             <Turkish>KAT toksik kimyasallarını tespit etmek için kullanılır</Turkish>
         </Key>
+        <Key ID="STR_KAT_Chemical_ChemicalDetectorPripyatDisplayName">
+            <English>RKS-20.03 Pripyat Detector</English>
+            <German>RKS-20.03 Pripyat Detektor</German>
+        </Key>
+        <Key ID="STR_KAT_Chemical_ChemicalDetectorPripyatDescription">
+            <English>Soviet-era dosimeter refitted to detect KAT toxic chemicals</English>
+            <German>Sowjetisches Dosimeter, umgerüstet zum Erkennen giftiger KAT-Chemikalien</German>
+        </Key>
         <Key ID="STR_KAT_Chemical_ChemicalDetector_Menu">
             <English>JCAD</English>
             <Czech>JCAD</Czech>

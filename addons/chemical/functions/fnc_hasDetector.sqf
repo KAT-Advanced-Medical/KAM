@@ -17,8 +17,4 @@
 
 params ["_unit"];
 
-if ("KAT_ChemicalDetector" in assignedItems _unit) exitWith {
-    true
-};
-
-false
+([_unit] call FUNC(getDetector)) != ""

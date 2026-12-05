@@ -1,0 +1,20 @@
+Dosimeter "Pripyat" (RKS-20.03) by BRAIN_ZIP
+https://sketchfab.com/3d-models/dosimeter-pripyat-a4f875c0bbba438fb13083a1612c4bb5
+
+Used files:
+models/kat_dosimeter_pripyat.p3d
+models/kat_dosimeter_pripyat.rvmat
+models/kat_dosimeter_pripyat_co.paa
+models/kat_dosimeter_pripyat_nohq.paa
+models/kat_dosimeter_pripyat_smdi.paa
+models/kat_dosimeter_pripyat_as.paa
+ui/kat_dosimeter_pripyat_hud_ca.paa
+ui/kat_dosimeter_pripyat_icon_ca.paa
+
+These files are licensed under
+Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made by Andx (https://github.com/Andx667): scaled to real size, merged into one mesh,
+built Arma 3 LODs (simplified distance LOD, geometry, shadow volume), converted the PBR textures to
+Arma 3 maps at 1024 px, and rendered the HUD image and inventory icon (LCD reading painted out).
