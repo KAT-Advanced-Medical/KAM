@@ -145,7 +145,7 @@ The lung injury caused by chlorine, phosgene and mustard is tuned separately, un
 
 Any watch-slot item can work as a chemical detector. Give it a `kat_chemical` subclass with `detector = 1`, and it gets the *JCAD* self-actions, the warning tone and the *Show Chemical Detector* keybind. `display` names the `RscTitles` class shown on screen. Leave it out to use the JCAD display.
 
-A custom display must inherit from `KAT_ChemicalDetector` so it keeps the control IDs KAM writes to. Override only the picture and positions.
+A custom display must inherit from `KAT_ChemicalDetector` so it keeps the control IDs KAM writes to. Override only the picture and positions. Add `"kat_chemical"` to your addon's `requiredAddons[]` so these classes exist when your config loads.
 
 ```cpp
 class CfgWeapons {
