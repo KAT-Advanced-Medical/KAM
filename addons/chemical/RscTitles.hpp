@@ -251,8 +251,8 @@ class RscTitles
             };
             class KatChemTime: KatChemTime
             {
+                // Keeps PuristaBold: it shows localized agent names, and LCD14 has no CJK fallback
                 style = ST_LEFT;
-                font = "LCD14";
                 x = QUOTE(SAFEZONE_X_RIGHTEDGE - FRAME_W(34.7));
                 y = QUOTE(SAFEZONE_Y_LOWEDGE - FRAME_H(15.9));
                 w = QUOTE(FRAME_W(14.3));
@@ -262,6 +262,7 @@ class RscTitles
             };
             class KatChemStrength: KatChemStrength
             {
+                // Only ever digits or "-.--"
                 font = "LCD14";
                 x = QUOTE(SAFEZONE_X_RIGHTEDGE - FRAME_W(34.7));
                 y = QUOTE(SAFEZONE_Y_LOWEDGE - FRAME_H(14));
