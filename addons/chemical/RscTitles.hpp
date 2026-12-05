@@ -238,4 +238,38 @@ class RscTitles
             };
         };
     };
+
+    // Same picture area as the JCAD; the text sits on the dosimeter's LCD
+    // (x 19.1%, y 35.1%, w 61.7%, h 19.7% of the picture)
+    class KAT_ChemicalDetector_Pripyat: KAT_ChemicalDetector
+    {
+        class controls: controls
+        {
+            class KatChemIcon: KatChemIcon
+            {
+                text = QPATHTOF(ui\kat_dosimeter_pripyat_hud_ca.paa);
+            };
+            class KatChemTime: KatChemTime
+            {
+                style = ST_LEFT;
+                font = "LCD14";
+                x = QUOTE(SAFEZONE_X_RIGHTEDGE - FRAME_W(34.7));
+                y = QUOTE(SAFEZONE_Y_LOWEDGE - FRAME_H(15.9));
+                w = QUOTE(FRAME_W(14.3));
+                h = QUOTE(FRAME_H(1.8));
+                colorText[] = {0.08,0.1,0.08,0.85};
+                sizeEx = QUOTE(FRAME_H(1.6));
+            };
+            class KatChemStrength: KatChemStrength
+            {
+                font = "LCD14";
+                x = QUOTE(SAFEZONE_X_RIGHTEDGE - FRAME_W(34.7));
+                y = QUOTE(SAFEZONE_Y_LOWEDGE - FRAME_H(14));
+                w = QUOTE(FRAME_W(14.3));
+                h = QUOTE(FRAME_H(2.7));
+                colorText[] = {0.08,0.1,0.08,0.85};
+                sizeEx = QUOTE(FRAME_H(2.7));
+            };
+        };
+    };
 };
