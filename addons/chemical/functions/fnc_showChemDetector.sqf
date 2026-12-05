@@ -18,7 +18,16 @@
 
 params ["_unit"];
 
-"KAT_ChemicalDetector" cutRsc ["KAT_ChemicalDetector", "PLAIN", 0, true];
+private _detector = [_unit] call FUNC(getDetector);
+if (_detector == "") exitWith {};
+
+// A detector's display must inherit KAT_ChemicalDetector: its onLoad and control idcs are what this function uses
+private _rscTitle = getText (configFile >> "CfgWeapons" >> _detector >> QUOTE(ADDON) >> "display");
+if !(isClass (configFile >> "RscTitles" >> _rscTitle)) then {
+    _rscTitle = "KAT_ChemicalDetector";
+};
+
+"KAT_ChemicalDetector" cutRsc [_rscTitle, "PLAIN", 0, true];
 
 if (isNull (uiNamespace getVariable ["KAT_ChemicalDetector", displayNull])) exitWith {};
 
@@ -31,7 +40,7 @@ private _exposure = _display displayCtrl 18805;
 
 [{
     _this params ["_args", "_pfhID"];
-    _args params ["_unit", "_time", "_exposure"];
+    _args params ["_unit", "_time", "_exposure", "_detector"];
 
     if !(GVAR(ChemDetectorActive)) exitWith {
         _pfhID call CBA_fnc_removePerFrameHandler;
@@ -42,7 +51,8 @@ private _exposure = _display displayCtrl 18805;
         _pfhID call CBA_fnc_removePerFrameHandler;
     };
 
-    if !("KAT_ChemicalDetector" in assignedItems _unit) exitWith {
+    // Also closes when swapped for another detector, whose display may differ
+    if (([_unit] call FUNC(getDetector)) != _detector) exitWith {
         call FUNC(hideChemDetector);
         _pfhID call CBA_fnc_removePerFrameHandler;
     };
@@ -79,5 +89,6 @@ private _exposure = _display displayCtrl 18805;
 }, 1, [
     _unit,
     _time,
-    _exposure
+    _exposure,
+    _detector
 ]] call CBA_fnc_addPerFrameHandler;
