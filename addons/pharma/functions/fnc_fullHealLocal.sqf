@@ -54,6 +54,9 @@ _patient setVariable [QGVAR(kidneyPressure), false, true];
 
 _patient setVariable [QGVAR(coagulationFactor), missionNamespace getVariable [QGVAR(coagulation_factor_count), 30], true];
 
+_patient setVariable [QGVAR(ionizedCalcium), CALCIUM_DEFAULT, true];
+_patient setVariable [QGVAR(citrateVolume), 0];
+
 /// Clear Stamina & weapon sway
 if (ACEGVAR(advanced_fatigue,enabled)) then {
     ["kat_PDF"] call ACEFUNC(advanced_fatigue,removeDutyFactor);

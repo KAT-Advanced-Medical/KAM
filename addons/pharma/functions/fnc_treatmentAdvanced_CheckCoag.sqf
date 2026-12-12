@@ -35,3 +35,8 @@ switch (true) do {
 };
 
 [_patient, "quick_view", LLSTRING(Coag_Sense_Log), [_output]] call ACEFUNC(medical_treatment,addToLog);
+
+if (GVAR(calcium)) then {
+    private _calcium = _patient getVariable [QGVAR(ionizedCalcium), CALCIUM_DEFAULT];
+    [_patient, "quick_view", LLSTRING(Coag_Sense_Calcium_Log), [_calcium toFixed 2]] call ACEFUNC(medical_treatment,addToLog);
+};
