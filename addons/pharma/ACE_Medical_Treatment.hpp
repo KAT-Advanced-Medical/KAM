@@ -94,6 +94,19 @@ class ACE_ADDON(Medical_Treatment) {
             viscosityChange = 0;
             onOverDose = "";
         };
+        class Calcium {
+            painReduce = 0;
+            hrIncreaseLow[] = {0, 0};
+            hrIncreaseNormal[] = {0, 0};
+            hrIncreaseHigh[] = {0, 0};
+            timeInSystem = 600;
+            timeTillMaxEffect = 5;
+            maxDose = 4;
+            maxDoseDeviation = 2;
+            incompatibleMedication[] = {};
+            viscosityChange = 0;
+            onOverDose = "";
+        };
         class Norepinephrine {
             painReduce = 0;
             hrIncreaseLow[] = {0, 5};

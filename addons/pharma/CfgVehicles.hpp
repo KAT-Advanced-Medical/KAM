@@ -31,6 +31,7 @@ class CfgVehicles {
             MACRO_ADDITEM(kat_naloxone,20);
             MACRO_ADDITEM(kat_EACA,20);
             MACRO_ADDITEM(kat_TXA,20);
+            MACRO_ADDITEM(kat_calcium,20);
             MACRO_ADDITEM(kat_norepinephrine,20);
             MACRO_ADDITEM(kat_phenylephrine,20);
             MACRO_ADDITEM(kat_phenylephrineAuto,20);
@@ -62,6 +63,7 @@ class CfgVehicles {
             MACRO_ADDITEM(kat_naloxone,20);
             MACRO_ADDITEM(kat_EACA,20);
             MACRO_ADDITEM(kat_TXA,20);
+            MACRO_ADDITEM(kat_calcium,20);
             MACRO_ADDITEM(kat_norepinephrine,20);
             MACRO_ADDITEM(kat_phenylephrine,20);
             MACRO_ADDITEM(kat_phenylephrineAuto,20);

@@ -119,6 +119,7 @@ private _fnc_clotWound = {
 
     if (_openWounds isEqualTo createHashMap) exitWith {}; // Exit when hashmap not initialized (Will not work when hashmap is set, cause ace only changes value of "woundCount" to 0)
     if (_coagulationFactor <= 0) exitWith {}; // Exit when no coagFactors left
+    if (GVAR(calcium) && {(_unit getVariable [QGVAR(ionizedCalcium), CALCIUM_DEFAULT]) < CALCIUM_CRITICAL}) exitWith {}; // Clotting needs calcium
     if (GET_BLOOD_VOLUME_LITERS(_unit) < GVAR(coagulation_requireBV)) exitWith {}; // Blood volume check
     if ((_pulse < 20) && GVAR(coagulation_requireHR)) exitWith {}; // Has pulse & require setting
 
