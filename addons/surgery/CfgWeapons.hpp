@@ -6,7 +6,7 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Scalpel_displayName);
         picture = QPATHTOF(ui\scalpel.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = QPATHTOF(models\scalpel\kat_scalpel.p3d);
         descriptionShort = CSTRING(Scalpel_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
