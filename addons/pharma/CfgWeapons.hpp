@@ -37,7 +37,7 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(IO_45_Display);
         picture = QPATHTOF(ui\icon_fast_io.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = QPATHTOF(models\io\kat_io.p3d);
         descriptionShort = CSTRING(IO_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
