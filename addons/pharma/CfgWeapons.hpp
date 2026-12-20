@@ -1,3 +1,22 @@
+// Vial model: every drug label is a separate selection; show only the one for the item
+#define VIAL_MODEL QPATHTOF(models\vial\vial.p3d)
+#define VIAL_SELECTIONS {"label_ketamine", "label_EACA", "label_TXA", "label_Norepinephrine", "label_phenylephrine", "label_nitroglycerin", "label_amiodarone", "label_lidocaine", "label_atropine", "label_lorazepam", "label_fentanyl", "label_nalbuphine", "label_flumazenil", "label_etomidate"}
+#define VIAL_ON QPATHTOF(models\vial\vial_ca.paa)
+#define VIAL_OFF ""
+#define VIAL_TEXTURES_KETAMINE {VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_EACA {VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_TXA {VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_NOREPINEPHRINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_PHENYLEPHRINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_NITROGLYCERIN {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_AMIODARONE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_LIDOCAINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_LORAZEPAM {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_FENTANYL {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_NALBUPHINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_FLUMAZENIL {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF}
+#define VIAL_TEXTURES_ETOMIDATE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON}
+
 class CfgWeapons {
     class ACE_ItemCore;
     class CBA_MiscItem_ItemInfo;
@@ -39,7 +58,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(EACA_Display);
         picture = QPATHTOF(ui\icon_TXA.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_EACA;
         descriptionShort = CSTRING(EACA_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -50,7 +71,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(TXA_Box_Display);
         picture = QPATHTOF(ui\icon_TXA.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_TXA;
         descriptionShort = CSTRING(TXA_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -62,7 +85,9 @@ class CfgWeapons {
         author = "fijik,Archer,J3FF";
         displayName = CSTRING(Norep_Box_Display);
         picture = QPATHTOF(ui\norep.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_NOREPINEPHRINE;
         descriptionShort = CSTRING(Norep_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -73,7 +98,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Phenyl_Box_Display);
         picture = QPATHTOF(ui\phen.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_PHENYLEPHRINE;
         descriptionShort = CSTRING(Phenyl_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -95,7 +122,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Nitro_Box_Display);
         picture = QPATHTOF(ui\nitro.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_NITROGLYCERIN;
         descriptionShort = CSTRING(Nitro_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -106,7 +135,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Amiodarone_Box_Display);
         picture = QPATHTOF(ui\icon_Amiodarone.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_AMIODARONE;
         descriptionShort = CSTRING(Amiodarone_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -117,7 +148,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Lidocaine_Box_Display);
         picture = QPATHTOF(ui\icon_Lidocaine.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_LIDOCAINE;
         descriptionShort = CSTRING(Lidocaine_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -161,7 +194,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Ketamine_Box_Display);
         picture = QPATHTOF(ui\icon_Ketamine.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_KETAMINE;
         descriptionShort = CSTRING(Ketamine_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -172,7 +207,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Fentanyl_Box_Display);
         picture = QPATHTOF(ui\icon_Fentanyl.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_FENTANYL;
         descriptionShort = CSTRING(Fentanyl_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -183,7 +220,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Nalbuphine_Box_Display);
         picture = QPATHTOF(ui\icon_Nalbuphine.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_NALBUPHINE;
         descriptionShort = CSTRING(Nalbuphine_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -194,7 +233,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Lorazepam_displayName);
         picture = QPATHTOF(ui\icon_lorazepam.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_LORAZEPAM;
         descriptionShort = CSTRING(Lorazepam_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -205,7 +246,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Flumazenil_displayName);
         picture = QPATHTOF(ui\icon_flumazenil.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_FLUMAZENIL;
         descriptionShort = CSTRING(Flumazenil_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
@@ -216,7 +259,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(Etomidate_displayName);
         picture = QPATHTOF(ui\icon_etomidate.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_ETOMIDATE;
         descriptionShort = CSTRING(Etomidate_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
