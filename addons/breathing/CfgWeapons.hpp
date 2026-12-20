@@ -73,7 +73,7 @@ class CfgWeapons {
         scope = 2;
         scopeCurator = 2;
         scopeArsenal = 2;
-        author = "Battlekeeper";
+        author = "Battlekeeper, Old_Mate";
         displayName = CSTRING(Stethoscope_display);
         descriptionShort= CSTRING(Stethoscope_desc);
         picture = QPATHTOF(ui\steth.paa);

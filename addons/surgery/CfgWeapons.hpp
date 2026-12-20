@@ -4,6 +4,7 @@ class CfgWeapons {
 
     class kat_scalpel: ACE_ItemCore {
         scope = 2;
+        author = "Gruby75, fijik";
         displayName = CSTRING(Scalpel_displayName);
         picture = QPATHTOF(ui\scalpel.paa);
         model = QPATHTOF(models\scalpel\kat_scalpel.p3d);

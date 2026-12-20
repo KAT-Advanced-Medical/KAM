@@ -24,6 +24,7 @@ class CfgWeapons {
 
     class kat_IV_16: ACE_ItemCore {
         scope = 2;
+        author = "fijik, Zer0Gamler";
         displayName = CSTRING(IV_16_Display);
         picture = QPATHTOF(ui\icon_IV_16.paa);
         model = QPATHTOF(models\iv\kat_iv.p3d);
@@ -35,6 +36,7 @@ class CfgWeapons {
     };
     class kat_IO_FAST: ACE_ItemCore {
         scope = 2;
+        author = "cam";
         displayName = CSTRING(IO_45_Display);
         picture = QPATHTOF(ui\icon_fast_io.paa);
         model = QPATHTOF(models\io\kat_io.p3d);
@@ -57,6 +59,7 @@ class CfgWeapons {
     };
     class kat_EACA: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(EACA_Display);
         picture = QPATHTOF(ui\icon_TXA.paa);
         model = VIAL_MODEL;
@@ -70,6 +73,7 @@ class CfgWeapons {
     };
     class kat_TXA: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(TXA_Box_Display);
         picture = QPATHTOF(ui\icon_TXA.paa);
         model = VIAL_MODEL;
@@ -83,7 +87,7 @@ class CfgWeapons {
     };
     class kat_norepinephrine: ACE_ItemCore {
         scope = 2;
-        author = "fijik,Archer,J3FF";
+        author = "fijik, Archer, J3FF";
         displayName = CSTRING(Norep_Box_Display);
         picture = QPATHTOF(ui\norep.paa);
         model = VIAL_MODEL;
@@ -97,6 +101,7 @@ class CfgWeapons {
     };
     class kat_phenylephrine: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Phenyl_Box_Display);
         picture = QPATHTOF(ui\phen.paa);
         model = VIAL_MODEL;
@@ -121,6 +126,7 @@ class CfgWeapons {
     };
     class kat_nitroglycerin: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Nitro_Box_Display);
         picture = QPATHTOF(ui\nitro.paa);
         model = VIAL_MODEL;
@@ -134,6 +140,7 @@ class CfgWeapons {
     };
     class kat_amiodarone: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Amiodarone_Box_Display);
         picture = QPATHTOF(ui\icon_Amiodarone.paa);
         model = VIAL_MODEL;
@@ -147,6 +154,7 @@ class CfgWeapons {
     };
     class kat_lidocaine: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Lidocaine_Box_Display);
         picture = QPATHTOF(ui\icon_Lidocaine.paa);
         model = VIAL_MODEL;
@@ -193,6 +201,7 @@ class CfgWeapons {
     };
     class kat_ketamine: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Ketamine_Box_Display);
         picture = QPATHTOF(ui\icon_Ketamine.paa);
         model = VIAL_MODEL;
@@ -206,6 +215,7 @@ class CfgWeapons {
     };
     class kat_fentanyl: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Fentanyl_Box_Display);
         picture = QPATHTOF(ui\icon_Fentanyl.paa);
         model = VIAL_MODEL;
@@ -219,6 +229,7 @@ class CfgWeapons {
     };
     class kat_nalbuphine: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Nalbuphine_Box_Display);
         picture = QPATHTOF(ui\icon_Nalbuphine.paa);
         model = VIAL_MODEL;
@@ -232,6 +243,7 @@ class CfgWeapons {
     };
     class kat_lorazepam: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Lorazepam_displayName);
         picture = QPATHTOF(ui\icon_lorazepam.paa);
         model = VIAL_MODEL;
@@ -245,6 +257,7 @@ class CfgWeapons {
     };
     class kat_flumazenil: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Flumazenil_displayName);
         picture = QPATHTOF(ui\icon_flumazenil.paa);
         model = VIAL_MODEL;
@@ -258,6 +271,7 @@ class CfgWeapons {
     };
     class kat_etomidate: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(Etomidate_displayName);
         picture = QPATHTOF(ui\icon_etomidate.paa);
         model = VIAL_MODEL;
@@ -271,6 +285,7 @@ class CfgWeapons {
     };
     class kat_epinephrineIV: ACE_ItemCore {
         scope = 2;
+        author = "fijik, J3FF";
         displayName = CSTRING(EpinephrineIV_displayName);
         picture = QPATHTOF(ui\icon_EpinephrineIV.paa);
         model = VIAL_MODEL;
