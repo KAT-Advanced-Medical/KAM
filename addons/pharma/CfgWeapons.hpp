@@ -1,6 +1,6 @@
 // Vial model: every drug label is a separate selection; show only the one for the item
 #define VIAL_MODEL QPATHTOF(models\vial\vial.p3d)
-#define VIAL_SELECTIONS {"label_ketamine", "label_EACA", "label_TXA", "label_Norepinephrine", "label_phenylephrine", "label_nitroglycerin", "label_amiodarone", "label_lidocaine", "label_atropine", "label_lorazepam", "label_fentanyl", "label_nalbuphine", "label_flumazenil", "label_etomidate"}
+#define VIAL_SELECTIONS {"label_ketamine", "label_EACA", "label_TXA", "label_Norepinephrine", "label_phenylephrine", "label_nitroglycerin", "label_amiodarone", "label_lidocaine", "label_epinephrine", "label_lorazepam", "label_fentanyl", "label_nalbuphine", "label_flumazenil", "label_etomidate"}
 #define VIAL_ON QPATHTOF(models\vial\vial_ca.paa)
 #define VIAL_OFF ""
 #define VIAL_TEXTURES_KETAMINE {VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
@@ -11,7 +11,8 @@
 #define VIAL_TEXTURES_NITROGLYCERIN {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
 #define VIAL_TEXTURES_AMIODARONE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
 #define VIAL_TEXTURES_LIDOCAINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
-#define VIAL_TEXTURES_LORAZEPAM {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_EPINEPHRINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
+#define VIAL_TEXTURES_LORAZEPAM{VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
 #define VIAL_TEXTURES_FENTANYL {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF, VIAL_OFF}
 #define VIAL_TEXTURES_NALBUPHINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF}
 #define VIAL_TEXTURES_FLUMAZENIL {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF}
@@ -272,7 +273,9 @@ class CfgWeapons {
         scope = 2;
         displayName = CSTRING(EpinephrineIV_displayName);
         picture = QPATHTOF(ui\icon_EpinephrineIV.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_EPINEPHRINE;
         descriptionShort = CSTRING(EpinephrineIV_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
