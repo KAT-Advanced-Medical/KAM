@@ -77,6 +77,7 @@ class CfgWeapons {
         displayName = CSTRING(Stethoscope_display);
         descriptionShort= CSTRING(Stethoscope_desc);
         picture = QPATHTOF(ui\steth.paa);
+        model = QPATHTOF(models\stethoscope\kat_stethoscope.p3d);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 6;
