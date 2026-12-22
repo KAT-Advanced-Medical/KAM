@@ -92,6 +92,7 @@ class CfgWeapons {
         displayName = CSTRING(BVM_Display);
         descriptionShort = CSTRING(BVM_Desc_Short);
         picture = QPATHTOF(ui\BVM.paa);
+        model = QPATHTOF(models\bvm\kat_bvm.p3d);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 8;
@@ -117,7 +118,10 @@ class CfgWeapons {
         author = "Blue";
         displayName = CSTRING(PortableOxygenTank_150_Empty_Display);
         descriptionShort = CSTRING(PortableOxygenTank_Empty_Desc_Short);
-        picture = QPATHTOF(ui\oxygenTank.paa);
+        picture = QPATHTOF(ui\oxygenTank_150.paa);
+        model = QPATHTOF(models\oxygen\kat_oxygen_150.p3d);
+        hiddenSelections[] = {"camo"};
+        hiddenSelectionsTextures[] = {QPATHTOF(models\oxygen\kat_o2_150_empty_co.paa)};
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 10;
@@ -130,7 +134,10 @@ class CfgWeapons {
         author = "Blue";
         displayName = CSTRING(PortableOxygenTank_300_Empty_Display);
         descriptionShort = CSTRING(PortableOxygenTank_Empty_Desc_Short);
-        picture = QPATHTOF(ui\oxygenTank.paa);
+        picture = QPATHTOF(ui\oxygenTank_300.paa);
+        model = QPATHTOF(models\oxygen\kat_oxygen_300.p3d);
+        hiddenSelections[] = {"camo"};
+        hiddenSelectionsTextures[] = {QPATHTOF(models\oxygen\kat_o2_300_empty_co.paa)};
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 20;
