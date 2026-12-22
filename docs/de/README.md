@@ -56,6 +56,9 @@ Below is the directory of the local documentation guides for each module of the 
 ### ☣️ Environmental Warfare
 *   [**Chemical Warfare Guide**](Chemical/01_Info_and_QuickStart.md) — Guide to chemical agents, protection, symptoms, treatments, detection (M8, JCAD), and decontamination.
 
+### 🎓 Training
+*   [**Training Computer & Patient Spots**](Training/01_training_computer.md) — Placing the training computer and patient spots, spawning patients by severity, applying specific injuries, and the step-by-step guided training.
+
 ### 📊 Reference Appendices
 *   [**Essential Values Reference**](Core/01_essential_values.md) — Standard, stable, and lethal vital ranges (HR, BP, SpO2), reorientation and arousal rates.
 *   [**Appendix: Complete Aid Procedure**](Core/02_appendix_aid_procedure.md) — Example walkthrough of a complete patient resuscitation flow from triage to wake-up.
