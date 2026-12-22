@@ -42,7 +42,6 @@ if (EGVAR(circulation,abgEnable)) then {
     private _output = format ["Patient: %1, PaCO2: %2, PaO2: %3, SpO2: %4, HCO3: %5, pH: %6", _patientName, _paCO2 toFixed 2, _paO2 toFixed 2, _spO2 toFixed 2, _hCO3 toFixed 2, _pH toFixed 2];
     [_output, 3, _medic] call ACEFUNC(common,displayTextStructured);
     [_patient, "quick_view", _output, [_medic]] call ACEFUNC(medical_treatment,addToLog);
-    _bloodGasArray pushBack _ca;
     _patient setVariable [QEGVAR(circulation,testedBloodGas), _bloodGasArray, true];
     _patient setVariable [QEGVAR(circulation,bloodGasTime), CBA_missionTime, true];
 };
