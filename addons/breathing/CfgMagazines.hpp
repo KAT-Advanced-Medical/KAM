@@ -46,7 +46,8 @@ class CfgMagazines {
         author = "Mazinski";
         displayName = CSTRING(PersonalOxygen_Display);
         descriptionShort = CSTRING(PersonalOxygen_Desc_Short);
-        picture = QPATHTOF(ui\oxygenTank.paa);
+        picture = QPATHTOF(ui\personalOxygen.paa);
+        model = QPATHTOF(models\oxygen\kat_oxygen_personal.p3d);
         
         ammo = "";
         count = 30;

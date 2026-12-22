@@ -106,6 +106,7 @@ class CfgWeapons {
         displayName = CSTRING(PocketBVM_Display);
         descriptionShort = CSTRING(PocketBVM_Desc_Short);
         picture = QPATHTOF(ui\pocketBVM.paa);
+        model = QPATHTOF(models\bvm\kat_pocketbvm.p3d);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 3;
