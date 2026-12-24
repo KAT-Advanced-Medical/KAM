@@ -8,7 +8,8 @@ class CfgMagazines {
         author = "Blue";
         displayName = CSTRING(PortableOxygenTank_300_Display);
         descriptionShort = CSTRING(PortableOxygenTank_300_Desc_Short);
-        picture = QPATHTOF(ui\oxygenTank.paa);
+        picture = QPATHTOF(ui\oxygenTank_300.paa);
+        model = QPATHTOF(models\oxygen\kat_oxygen_300.p3d);
         
         ammo = "";
         count = 200;
@@ -26,7 +27,8 @@ class CfgMagazines {
         author = "Blue";
         displayName = CSTRING(PortableOxygenTank_150_Display);
         descriptionShort = CSTRING(PortableOxygenTank_150_Desc_Short);
-        picture = QPATHTOF(ui\oxygenTank.paa);
+        picture = QPATHTOF(ui\oxygenTank_150.paa);
+        model = QPATHTOF(models\oxygen\kat_oxygen_150.p3d);
         
         ammo = "";
         count = 100;
@@ -44,7 +46,8 @@ class CfgMagazines {
         author = "Mazinski";
         displayName = CSTRING(PersonalOxygen_Display);
         descriptionShort = CSTRING(PersonalOxygen_Desc_Short);
-        picture = QPATHTOF(ui\oxygenTank.paa);
+        picture = QPATHTOF(ui\personalOxygen.paa);
+        model = QPATHTOF(models\oxygen\kat_oxygen_personal.p3d);
         
         ammo = "";
         count = 30;
