@@ -62,6 +62,10 @@ class CfgWeapons {
         displayName = CSTRING(ChemicalDetectorDisplayName);
         picture = QPATHTOF(UI\kat_chemicalDet_icon.paa);
         model = "\a3\Weapons_F_Enoch\Items\ChemicalDetector_01_F.p3d";
+        class ADDON {
+            detector = 1;
+            display = "KAT_ChemicalDetector";
+        };
     };
 
     class CannonCore;

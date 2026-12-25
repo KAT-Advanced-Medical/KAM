@@ -29,7 +29,7 @@ _unit setVariable [QGVAR(detectorEnabled), true, true];
         [_idPFH] call CBA_fnc_removePerFrameHandler;
     };
 
-    if !("KAT_ChemicalDetector" in assignedItems _unit) exitWith {
+    if !([_unit] call FUNC(hasDetector)) exitWith {
         _unit setVariable [QGVAR(detectorEnabled), false, true];
         _idPFH call CBA_fnc_removePerFrameHandler;
     };

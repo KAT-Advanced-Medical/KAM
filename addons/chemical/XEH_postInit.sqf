@@ -41,7 +41,7 @@ missionNamespace setVariable [QGVAR(availGasmaskList), _array, true];
 
 [CBA_SETTINGS_CAT, QGVAR(showChemDetector), "Show Chemical Detector", {
     // Conditions: canInteract
-    if (!([ACE_player, objNull, ["isNotEscorting", "isNotInside"]] call ACEFUNC(common,canInteractWith)) || {!('KAT_ChemicalDetector' in assignedItems ACE_player)}) exitWith { false };
+    if (!([ACE_player, objNull, ["isNotEscorting", "isNotInside"]] call ACEFUNC(common,canInteractWith)) || {!([ACE_player] call FUNC(hasDetector))}) exitWith { false };
 
     if !(GETMVAR(GVAR(ChemDetectorActive),false)) then {
         [ACE_player] call FUNC(showChemDetector);
