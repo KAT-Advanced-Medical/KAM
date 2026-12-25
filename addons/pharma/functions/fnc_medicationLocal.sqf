@@ -54,6 +54,9 @@ if !(ACEGVAR(medical_treatment,advancedMedication)) exitWith {
             private _painSuppress = GET_PAIN_SUPPRESS(_patient);
             _patient setVariable [VAR_PAIN_SUPP, (_painSuppress + PAINKILLERS_PAIN_SUPPRESSION) min 1, true];
         };
+        case "Calcium": {
+            [_patient] call FUNC(treatmentAdvanced_CalciumLocal);
+        };
     };
 };
 TRACE_1("Running treatmentMedicationLocal with Advanced configuration for",_patient);
@@ -113,7 +116,7 @@ TRACE_3("adjustments",_heartRateChange,_painReduce,_viscosityChange);
 // Check for medication compatiblity
 [_patient, _className, _incompatibleMedication] call ACEFUNC(medical_treatment,onMedicationUsage);
 
-if (_className in ["Lorazepam","EACA","TXA","Atropine","Amiodarone","Flumazenil","ATNAA","Dexamethasone"]) then {
+if (_className in ["Lorazepam","EACA","TXA","Atropine","Amiodarone","Flumazenil","ATNAA","Dexamethasone","Calcium"]) then {
     [format ["kat_pharma_%1Local", toLower _className], [_patient, _bodyPart], _patient] call CBA_fnc_targetEvent;
 };
 

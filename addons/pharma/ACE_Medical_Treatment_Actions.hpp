@@ -160,6 +160,18 @@ class ACE_Medical_Treatment_Actions {
         callbackSuccess = QFUNC(medication);
         sounds[] = {};
     };
+    class Calcium: EACA {
+        displayName = CSTRING(Take_Calcium);
+        allowedSelections[] = {"Body", "LeftArm", "RightArm", "LeftLeg", "RightLeg"};
+        allowSelfTreatment = 1;
+        medicRequired = QGVAR(medLvl_Calcium);
+        treatmentTime = QGVAR(treatmentTime_Calcium);
+        treatmentTimeTrained = QGVAR(treatmentTime_Calcium);
+        items[] = {"kat_calcium"};
+        condition = QUOTE(GVAR(calcium) && {!(GVAR(MedicationsRequireInsIV)) || FUNC(removeIV)});
+        callbackSuccess = QFUNC(medication);
+        sounds[] = {};
+    };
     class SalineFlush: Carbonate {
         displayName = CSTRING(Saline_Flush);
         allowedSelections[] = {"LeftArm", "RightArm", "LeftLeg", "RightLeg"};

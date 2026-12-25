@@ -35,6 +35,12 @@ switch (true) do {
 };
 
 [_patient, "quick_view", LLSTRING(Coag_Sense_Log), [_output]] call ACEFUNC(medical_treatment,addToLog);
+
+if (GVAR(calcium)) then {
+    private _calcium = _patient getVariable [QGVAR(ionizedCalcium), CALCIUM_DEFAULT];
+    [_patient, "quick_view", LLSTRING(Coag_Sense_Calcium_Log), [_calcium toFixed 2]] call ACEFUNC(medical_treatment,addToLog);
+};
+
 if (EGVAR(circulation,abgEnable)) then {
     private _bloodGasArray = GET_BLOOD_GAS(_patient);
     _bloodGasArray params ["_paCO2", "_paO2", "_spO2", "_hCO3", "_pH", "_etCO2"];

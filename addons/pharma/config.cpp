@@ -13,6 +13,7 @@ class CfgPatches {
             "kat_naloxone",
             "kat_EACA",
             "kat_TXA",
+            "kat_calcium",
             "kat_norepinephrine",
             "kat_phenylephrine",
             "kat_phenylephrineAuto",

@@ -42,6 +42,7 @@ if (!isNil {_unit getVariable [QACEGVAR(medical,ivBags),[]]}) then {
     private _incomingVolumeChange = [0,0,0,0,0,0];
     private _fluidWarmer = _unit getVariable [QEGVAR(hypothermia,fluidWarmer), [0,0,0,0,0,0]];
     private _fluidHeat = 0;
+    private _citrateVolume = 0;
 
     _bloodBags = _bloodBags apply {
         _x params ["_bagVolumeRemaining", "_type", "_bodyPart", "_treatment", "_rateCoef", "_item"];
@@ -64,7 +65,7 @@ if (!isNil {_unit getVariable [QACEGVAR(medical,ivBags),[]]}) then {
 
             // Plasma adds to ECP. Saline splits between the ECP and ISP. Blood adds to ECB
             switch (true) do {
-                case(_type == "Plasma"): { _ECP = _ECP + _bagChange; _lossVolumeChange = _lossVolumeChange + (_bagChange / ML_TO_LITERS); };
+                case(_type == "Plasma"): { _ECP = _ECP + _bagChange; _lossVolumeChange = _lossVolumeChange + (_bagChange / ML_TO_LITERS); _citrateVolume = _citrateVolume + _bagChange; };
                 case(_type == "Saline"): {
                     if (_enableFluidShift) then {
                         _ECP = _ECP + _bagChange / 2;
@@ -75,7 +76,7 @@ if (!isNil {_unit getVariable [QACEGVAR(medical,ivBags),[]]}) then {
                         _lossVolumeChange = _lossVolumeChange + (_bagChange / ML_TO_LITERS);
                     };
                 };
-                case(_type == "Blood"): { _ECB = _ECB + _bagChange; _lossVolumeChange = _lossVolumeChange + (_bagChange / ML_TO_LITERS); };
+                case(_type == "Blood"): { _ECB = _ECB + _bagChange; _lossVolumeChange = _lossVolumeChange + (_bagChange / ML_TO_LITERS); _citrateVolume = _citrateVolume + _bagChange; };
             };
         };
 
@@ -87,6 +88,11 @@ if (!isNil {_unit getVariable [QACEGVAR(medical,ivBags),[]]}) then {
     };
 
     _bloodBags = _bloodBags - [[]]; // remove empty bags
+
+    // Blood products are stored with citrate, which binds calcium
+    if (GVAR(calcium) && {_citrateVolume > 0}) then {
+        _unit setVariable [QGVAR(citrateVolume), (_unit getVariable [QGVAR(citrateVolume), 0]) + _citrateVolume];
+    };
 
     if (_bloodBags isEqualTo []) then {
         _unit setVariable [QACEGVAR(medical,ivBags), nil, true]; // no bags left - clear variable (always globaly sync this)

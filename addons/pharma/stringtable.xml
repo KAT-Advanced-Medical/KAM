@@ -177,6 +177,12 @@
             <Dutch>Caffeïne doosje</Dutch>
             <Turkish>Kafein şişesi</Turkish>
         </Key>
+        <Key ID="STR_KAT_Pharma_Calcium_DescShort">
+            <English>Replaces calcium lost during blood transfusions</English>
+        </Key>
+        <Key ID="STR_KAT_Pharma_Calcium_Display">
+            <English>Calcium Chloride 10%</English>
+        </Key>
         <Key ID="STR_KAT_Pharma_Carbonate_Box_Display">
             <English>Ammonium Carbonate</English>
             <Czech>Uhličitan amonný</Czech>
@@ -299,6 +305,9 @@
             <Chinesesimp>略低于正常INR</Chinesesimp>
             <Dutch>Lichtelijk onder normaal INR</Dutch>
             <Turkish>Normalin biraz altında INR</Turkish>
+        </Key>
+        <Key ID="STR_KAT_Pharma_Coag_Sense_Calcium_Log">
+            <English>Ionized calcium: %1 mmol/L</English>
         </Key>
         <Key ID="STR_KAT_Pharma_Coag_Sense_Display">
             <English>Portable Blood Tester</English>
@@ -1582,6 +1591,18 @@
             <Finnish>IV-tukoksen mahdollisuus lääkityksen painamisesta ilman suolaliuosta</Finnish>
             <Dutch>Kans voor blokkade van IV's door medicaties zonder salinespoeling</Dutch>
             <Turkish>Salin flush yapılmadan ilaç verilmesi sonucu IV hattının tıkanma olasılığı</Turkish>
+        </Key>
+        <Key ID="STR_KAT_Pharma_SETTING_Calcium_BloodDrop">
+            <English>Calcium drop per 500 ml</English>
+        </Key>
+        <Key ID="STR_KAT_Pharma_SETTING_Calcium_BloodDrop_DESC">
+            <English>How much ionized calcium (mmol/L) is lost per 500 ml of transfused blood or plasma. Normal level is 1.2 mmol/L, one dose of Calcium gives back 0.2 mmol/L</English>
+        </Key>
+        <Key ID="STR_KAT_Pharma_SETTING_Calcium_Enable">
+            <English>Enable Hypocalcemia</English>
+        </Key>
+        <Key ID="STR_KAT_Pharma_SETTING_Calcium_Enable_DESC">
+            <English>Blood and plasma transfusions lower ionized calcium. Low calcium increases bleeding and stops natural clotting until Calcium is given.</English>
         </Key>
         <Key ID="STR_KAT_Pharma_SETTING_CheckCoag_Location">
             <English>Locations Coag-Sense</English>
@@ -2919,6 +2940,9 @@
             <Dutch>Basis instellingen</Dutch>
             <Turkish>Temel Ayarlar</Turkish>
         </Key>
+        <Key ID="STR_KAT_Pharma_SubCategory_Calcium">
+            <English>Calcium Settings</English>
+        </Key>
         <Key ID="STR_KAT_Pharma_SubCategory_CWMP">
             <English>CWMP Settings</English>
             <French>Paramètres CWMP</French>
@@ -3382,6 +3406,9 @@
             <Finnish>Ota kofeiinia</Finnish>
             <Dutch>Neem Caffeïne</Dutch>
             <Turkish>Kafein al</Turkish>
+        </Key>
+        <Key ID="STR_KAT_Pharma_Take_Calcium">
+            <English>Push Calcium</English>
         </Key>
         <Key ID="STR_KAT_Pharma_Take_Carbonate">
             <English>Use Carbonate</English>
@@ -3987,6 +4014,9 @@
             <Dutch>Sta gebruik van caffeine toe</Dutch>
             <Turkish>Kafein kullanımına izin ver</Turkish>
         </Key>
+        <Key ID="STR_KAT_Pharma_medLvl_Calcium">
+            <English>Medical level required for Calcium</English>
+        </Key>
         <Key ID="STR_KAT_Pharma_medLvl_Carbonate">
             <English>Allow using Carbonate</English>
             <Czech>Povolení použití Uhličitanu</Czech>
@@ -4431,6 +4461,9 @@
             <Japanese>カフェインの所要時間</Japanese>
             <Dutch>Behandelingstijd voor gebruik van caffeine</Dutch>
             <Turkish>Kafein tedavi süresi</Turkish>
+        </Key>
+        <Key ID="STR_KAT_Pharma_treatmentTime_Calcium">
+            <English>Treatment time for Calcium</English>
         </Key>
         <Key ID="STR_KAT_Pharma_treatmentTime_Carbonate">
             <English>Treatment time for Carbonate</English>

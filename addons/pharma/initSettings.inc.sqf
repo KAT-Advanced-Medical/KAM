@@ -346,6 +346,43 @@
     true
 ] call CBA_fnc_addSetting;
 
+// Calcium Settings Category
+[
+    QGVAR(calcium),
+    "CHECKBOX",
+    [LLSTRING(SETTING_Calcium_Enable), LLSTRING(SETTING_Calcium_Enable_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Calcium)],
+    [false],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(calcium_bloodDrop),
+    "SLIDER",
+    [LLSTRING(SETTING_Calcium_BloodDrop), LLSTRING(SETTING_Calcium_BloodDrop_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Calcium)],
+    [0, 0.3, 0.08, 2],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(medLvl_Calcium),
+    "LIST",
+    [LLSTRING(medLvl_Calcium)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Calcium)],
+    [[0, 1, 2], [ACELSTRING(medical_treatment,Anyone), ACELSTRING(medical_treatment,Medics), ACELSTRING(medical_treatment,Doctors)], 1],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(treatmentTime_Calcium),
+    "SLIDER",
+    [LLSTRING(treatmentTime_Calcium)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Calcium)],
+    [0.1, 10, 7, 1],
+    true
+] call CBA_fnc_addSetting;
+
 // EpinephrineIV Settings Category
 [
     QGVAR(medLvl_EpinephrineIV),
