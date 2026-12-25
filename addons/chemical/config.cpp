@@ -19,6 +19,7 @@ class CfgPatches {
             "KAT_CAS_M43_Bomb",
             "KAT_CAS_R_80mm_GAS_POD",
             "KAT_ChemicalDetector",
+            "KAT_ChemicalDetector_Pripyat",
             "kat_m8paper",
             "kat_decon_kit"
         };

@@ -25,6 +25,8 @@ The paper reads your most recent cloud exposure, remembered for **30 seconds** a
 
 A worn detector (`KAT_ChemicalDetector`, watch slot). Turn it on through its *JCAD* self-action menu, where you can also toggle the warning tone. When you're in or have recently been in a cloud, its top line shows the **detected agent name** (for example "SARIN", "MUSTARD"; chlorine reads "TOXIC GAS") along with an intensity reading from 0.00 (cloud edge) to 1.00 (dead centre). In clean air it falls back to showing the clock, reverting roughly 30 seconds after you leave a cloud.
 
+The **RKS-20.03 Pripyat Detector** (`KAT_ChemicalDetector_Pripyat`) is a Soviet-era dosimeter refitted for the same job. It works exactly like the JCAD, with the readout on its LCD.
+
 ### Smell
 
 Unmasked units get a one-time text hint the first time they enter certain clouds:
@@ -64,6 +66,7 @@ If a mission has turned off the *Enable Gas particle effects* setting, clouds ar
 | ATNAA Auto-injector | `kat_atnaa` | 0.5 kg | Nerve-agent antidote (sarin, VX) | *Administer ATNAA* in the medical menu |
 | Dexamethasone | `kat_dexamethasone` | 0.5 kg | Cures inhalation lung injury (chlorine, phosgene, mustard) | *Give Dexamethasone* in the medical menu |
 | JCAD Chemical Detector | `KAT_ChemicalDetector` | — | Live agent identification & intensity | *JCAD* self-action menu (turn on / warning tone) |
+| RKS-20.03 Pripyat Detector | `KAT_ChemicalDetector_Pripyat` | — | Same as the JCAD | *JCAD* self-action menu (turn on / warning tone) |
 | Gas Mask Filter | `kat_gasmaskFilter` | 1 kg | Resets spent mask filter life | *Replace gas mask filter* self-action |
 | Sealant Tube | `kat_sealant` | 3 kg | Seals leaking contaminated objects | Seal action on a sealable source |
 

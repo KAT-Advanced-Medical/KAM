@@ -31,6 +31,7 @@ PREP(fullHealLocal);
 PREP(gasManagerPFH);
 PREP(gasmodule);
 PREP(GasTripEffect);
+PREP(getDetector);
 PREP(getList);
 PREP(giveUnitGasMask);
 PREP(gui_updateBodyImage);

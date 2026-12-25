@@ -140,3 +140,44 @@ The lung injury caused by chlorine, phosgene and mustard is tuned separately, un
 | M8 Paper Display Time | 8 | 1–600 | How long the M8 result stays on screen |
 
 ---
+
+## Custom Detectors (Modders)
+
+Any watch-slot item can work as a chemical detector. Give it a `kat_chemical` subclass with `detector = 1`, and it gets the *JCAD* self-actions, the warning tone and the *Show Chemical Detector* keybind. `display` names the `RscTitles` class shown on screen. Leave it out to use the JCAD display.
+
+A custom display must inherit from `KAT_ChemicalDetector` so it keeps the control IDs KAM writes to. Override only the picture and positions. Add `"kat_chemical"` to your addon's `requiredAddons[]` so these classes exist when your config loads.
+
+```cpp
+class CfgWeapons {
+    class KAT_ChemicalDetector;
+    class MyMod_Detector: KAT_ChemicalDetector {
+        displayName = "My Detector";
+        model = "\mymod\data\detector.p3d";
+        class kat_chemical {
+            detector = 1;
+            display = "MyMod_DetectorDisplay";
+        };
+    };
+};
+
+class RscTitles {
+    class KAT_ChemicalDetector {
+        class controls {
+            class KatChemIcon;
+            class KatChemTime;
+            class KatChemStrength;
+        };
+    };
+    class MyMod_DetectorDisplay: KAT_ChemicalDetector {
+        class controls: controls {
+            class KatChemIcon: KatChemIcon {
+                text = "\mymod\ui\detector_hud_ca.paa";
+            };
+            class KatChemTime: KatChemTime {};         // agent name or clock
+            class KatChemStrength: KatChemStrength {}; // intensity 0.00–1.00
+        };
+    };
+};
+```
+
+---

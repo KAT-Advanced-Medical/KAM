@@ -62,6 +62,20 @@ class CfgWeapons {
         displayName = CSTRING(ChemicalDetectorDisplayName);
         picture = QPATHTOF(UI\kat_chemicalDet_icon.paa);
         model = "\a3\Weapons_F_Enoch\Items\ChemicalDetector_01_F.p3d";
+        class ADDON {
+            detector = 1;
+            display = "KAT_ChemicalDetector";
+        };
+    };
+    class KAT_ChemicalDetector_Pripyat: KAT_ChemicalDetector {
+        author = "Andx";
+        descriptionShort = CSTRING(ChemicalDetectorPripyatDescription);
+        displayName = CSTRING(ChemicalDetectorPripyatDisplayName);
+        picture = QPATHTOF(ui\kat_dosimeter_pripyat_icon_ca.paa);
+        model = QPATHTOF(models\kat_dosimeter_pripyat.p3d);
+        class ADDON: ADDON {
+            display = "KAT_ChemicalDetector_Pripyat";
+        };
     };
 
     class CannonCore;
