@@ -17,6 +17,8 @@
 #define VIAL_TEXTURES_NALBUPHINE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF, VIAL_OFF}
 #define VIAL_TEXTURES_FLUMAZENIL {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON, VIAL_OFF}
 #define VIAL_TEXTURES_ETOMIDATE {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_ON}
+// No calcium label on the vial model, so hide all of them
+#define VIAL_TEXTURES_UNLABELED {VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF, VIAL_OFF}
 
 class CfgWeapons {
     class ACE_ItemCore;
@@ -87,9 +89,12 @@ class CfgWeapons {
     };
     class kat_calcium: ACE_ItemCore {
         scope = 2;
+        author = "Zsombi";
         displayName = CSTRING(Calcium_Display);
         picture = QPATHTOF(ui\icon_TXA.paa);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = VIAL_MODEL;
+        hiddenSelections[] = VIAL_SELECTIONS;
+        hiddenSelectionsTextures[] = VIAL_TEXTURES_UNLABELED;
         descriptionShort = CSTRING(Calcium_DescShort);
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {

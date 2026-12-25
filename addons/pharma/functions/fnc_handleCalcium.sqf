@@ -25,7 +25,7 @@ private _citrateVolume = _unit getVariable [QGVAR(citrateVolume), 0];
 private _newCalcium = _calcium;
 
 if (_citrateVolume > 0) then {
-    _newCalcium = _newCalcium - (_citrateVolume / 500) * GVAR(calcium_bloodDrop);
+    _newCalcium = _newCalcium - (_citrateVolume / CALCIUM_DROP_VOLUME) * GVAR(calcium_bloodDrop);
     _unit setVariable [QGVAR(citrateVolume), 0];
 };
 

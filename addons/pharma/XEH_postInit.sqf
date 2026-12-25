@@ -38,7 +38,7 @@
 
     private _calcium = _unit getVariable [QGVAR(ionizedCalcium), CALCIUM_DEFAULT];
     if (_calcium < CALCIUM_LOW) then {
-        _this set [1, _bloodLoss * (1 + (((CALCIUM_LOW - _calcium) * 1.5) min 0.6))];
+        _this set [1, _bloodLoss * (1 + (((CALCIUM_LOW - _calcium) * CALCIUM_BLEED_FACTOR) min CALCIUM_BLEED_MAX))];
     };
 }] call CBA_fnc_addEventHandler;
 

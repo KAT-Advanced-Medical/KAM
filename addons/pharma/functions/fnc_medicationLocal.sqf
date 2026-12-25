@@ -54,6 +54,9 @@ if !(ACEGVAR(medical_treatment,advancedMedication)) exitWith {
             private _painSuppress = GET_PAIN_SUPPRESS(_patient);
             _patient setVariable [VAR_PAIN_SUPP, (_painSuppress + PAINKILLERS_PAIN_SUPPRESSION) min 1, true];
         };
+        case "Calcium": {
+            [_patient] call FUNC(treatmentAdvanced_CalciumLocal);
+        };
     };
 };
 TRACE_1("Running treatmentMedicationLocal with Advanced configuration for",_patient);

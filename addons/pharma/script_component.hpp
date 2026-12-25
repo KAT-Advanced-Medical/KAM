@@ -25,3 +25,8 @@
 #define CALCIUM_RECOVERY 0.0002
 #define CALCIUM_LOW 1.1
 #define CALCIUM_CRITICAL 0.9
+// Extra bleeding per mmol/L below CALCIUM_LOW, and its upper limit
+#define CALCIUM_BLEED_FACTOR 1.5
+#define CALCIUM_BLEED_MAX 0.6
+// Transfused volume (ml) that the calcium_bloodDrop setting refers to
+#define CALCIUM_DROP_VOLUME 500

@@ -5,13 +5,12 @@
  *
  * Arguments:
  * 0: Patient <OBJECT>
- * 1: Body Part <STRING>
  *
  * Return Value:
  * None
  *
  * Example:
- * [_patient, "LeftArm"] call kat_pharma_fnc_treatmentAdvanced_CalciumLocal;
+ * [_patient] call kat_pharma_fnc_treatmentAdvanced_CalciumLocal;
  *
  * Public: No
  */
