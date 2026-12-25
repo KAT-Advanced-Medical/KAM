@@ -9,8 +9,9 @@ if (!hasInterface) exitWith {};
     private _random = floor(random 100);
 
     if (_random <= GVAR(probability_treatment_dust)) then {
-        private _dustInjurySeverity = ACE_player getVariable [QGVAR(dustInjurySeverity), 0];
-        ACE_player setVariable [QGVAR(dustInjurySeverity), ((_dustInjurySeverity - 0.5) max 0), true];
+        // Blinking only clears light dust, heavy dust needs eyewash
+        private _dustInjuryLight = ACE_player getVariable [QGVAR(dustInjuryLight), 0];
+        ACE_player setVariable [QGVAR(dustInjuryLight), (_dustInjuryLight - 0.5) max 0, true];
     };
 }, "",
 [DIK_F, [true, true, false]], false] call CBA_fnc_addKeybind;

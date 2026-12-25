@@ -234,7 +234,7 @@ class ACE_Medical_Treatment_Actions {
         displayName = CSTRING(Take_Nitro);
         allowedSelections[] = {"Body", "LeftArm", "RightArm", "LeftLeg", "RightLeg"};
         allowSelfTreatment = 1;
-        medicRequired = QGVAR(medLvl_Nitroglicerin);
+        medicRequired = QGVAR(medLvl_Nitroglycerin);
         treatmentTime = QGVAR(treatmentTime_Nitroglycerin);
         treatmentTimeTrained = QGVAR(treatmentTime_Nitroglycerin);
         items[] = {"kat_nitroglycerin"};
@@ -256,7 +256,7 @@ class ACE_Medical_Treatment_Actions {
         displayName = CSTRING(Take_Lidocaine);
         allowedSelections[] = {"Body", "LeftArm", "RightArm", "LeftLeg", "RightLeg"};
         allowSelfTreatment = 1;
-        medicRequired = QGVAR(medLvl_Lidocain);
+        medicRequired = QGVAR(medLvl_Lidocaine);
         treatmentTime = QGVAR(treatmentTime_Lidocaine);
         treatmentTimeTrained = QGVAR(treatmentTime_Lidocaine);
         items[] = {"kat_lidocaine"};
@@ -443,7 +443,7 @@ class ACE_Medical_Treatment_Actions {
     class CheckCoag: CheckPulse {
         displayName = CSTRING(CheckCoag_DisplayName);
         displayNameProgress = CSTRING(CheckCoag_DisplayNameProgress);
-        allowedSelections[] = {"LeftArm", "RightArm"};
+        allowedSelections[] = {"LeftArm", "RightArm", "LeftLeg", "RightLeg"};
         treatmentLocations = QGVAR(CheckCoag_Location);
         medicRequired = QGVAR(CheckCoag_MedLevel);
         treatmentTime = QGVAR(CheckCoag_TreatmentTime);

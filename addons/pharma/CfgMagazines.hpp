@@ -20,12 +20,12 @@ class CfgMagazines {
         ACE_asItem = 1;
     };
     class kat_Carbonate: CA_Magazine {
-        author = "Mazinski";
+        author = "Mazinski, cam";
         scope = 2;
 
         displayName = CSTRING(Carbonate_Box_Display);
         descriptionShort = CSTRING(Carbonate_DescShort);
-        model = "\A3\Structures_F_EPA\Items\Medical\Painkillers_F.p3d";
+        model = QPATHTOF(models\carbonate\kat_carbonate.p3d);
         picture = QPATHTOF(ui\icon_Carbonate.paa);
 
         ammo = "";
