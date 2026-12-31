@@ -125,3 +125,5 @@ Please, use our [Issue Tracker](https://github.com/KAT-Advanced-Medical/KAM/issu
 ## License
 
 This work is licensed under [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+
+Exception: `addons/visible` is an adaptation of [KAT Visible Medical](https://steamcommunity.com/sharedfiles/filedetails/?id=3864459315) by AndrejStreicher (DoubleCrossSVK) and is licensed under [APL-SA](https://www.bohemia.net/community/licenses/arma-public-license-share-alike), see [LICENSE.txt](addons/visible/LICENSE.txt)
