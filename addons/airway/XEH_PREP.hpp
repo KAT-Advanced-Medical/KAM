@@ -1,11 +1,13 @@
 PREP(checkAirway);
 PREP(checkMask);
+PREP(checkPlacement);
 PREP(checkRecovery);
 PREP(fullHealLocal);
 PREP(gui_updateBodyImage);
 PREP(gui_updateInjuryListGeneral);
 PREP(gui_updateInjuryListPart);
 PREP(handleAirway);
+PREP(handleBurn);
 PREP(handlePuking);
 PREP(handleRecoveryPosition);
 PREP(handleRespawn);

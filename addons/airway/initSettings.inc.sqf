@@ -257,3 +257,75 @@
     [true],
     true
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(incorrectPlacement_enable),
+    "CHECKBOX",
+    [LLSTRING(SETTING_incorrectPlacement_enable), LLSTRING(SETTING_incorrectPlacement_enable_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [true],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(probability_incorrectPlacement),
+    "SLIDER",
+    [LLSTRING(SETTING_probability_incorrectPlacement), LLSTRING(SETTING_probability_incorrectPlacement_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0, 100, 15, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(leak_enable),
+    "CHECKBOX",
+    [LLSTRING(SETTING_leak_enable), LLSTRING(SETTING_leak_enable_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [true],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(probability_leak),
+    "SLIDER",
+    [LLSTRING(SETTING_probability_leak), LLSTRING(SETTING_probability_leak_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0, 100, 15, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(requireConfirmation),
+    "CHECKBOX",
+    [LLSTRING(SETTING_requireConfirmation), LLSTRING(SETTING_requireConfirmation_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [false],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(burn_enable),
+    "CHECKBOX",
+    [LLSTRING(SETTING_burn_enable), LLSTRING(SETTING_burn_enable_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [true],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(probability_inhalationInjury),
+    "SLIDER",
+    [LLSTRING(SETTING_probability_inhalationInjury), LLSTRING(SETTING_probability_inhalationInjury_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0, 100, 30, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(burn_insertionSuccess),
+    "SLIDER",
+    [LLSTRING(SETTING_burn_insertionSuccess), LLSTRING(SETTING_burn_insertionSuccess_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0, 100, 40, 0],
+    true
+] call CBA_fnc_addSetting;

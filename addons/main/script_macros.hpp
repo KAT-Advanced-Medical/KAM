@@ -306,6 +306,14 @@
 #define OXYGEN_PERCENTAGE_ARREST 80
 #define OXYGEN_PERCENTAGE_FATAL 75
 
+// Placement of a King LT, set on insertion
+#define AIRWAY_PLACEMENT_CORRECT 0
+#define AIRWAY_PLACEMENT_INCORRECT 1
+#define AIRWAY_PLACEMENT_LEAK 2
+#define GET_AIRWAY_PLACEMENT(unit)      (unit getVariable [QEGVAR(airway,placement), AIRWAY_PLACEMENT_CORRECT])
+// Fraction of the tidal volume that escapes past an insufficient seal
+#define AIRWAY_LEAK_LOSS                0.5
+
 // Breathing
 #define VAR_SURFACE_AREA                400
 

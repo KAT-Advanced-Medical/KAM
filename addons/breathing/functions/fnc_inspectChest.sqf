@@ -22,8 +22,9 @@ private _message = LLSTRING(inspectChest_normal);
 private _messageLog = LLSTRING(inspectChest_normal);
 
 private _hasPneumothorax = (_patient getVariable [QGVAR(pneumothorax), 0] > 0 || _patient getVariable [QGVAR(tensionpneumothorax), false] || _patient getVariable [QGVAR(hemopneumothorax), false]);
-private _airwaySecure = (_patient getVariable [QEGVAR(airway,airway), false] && !(_patient getVariable [QEGVAR(airway,occluded), false]));
-private _airwayClear = (!(_patient getVariable [QEGVAR(airway,obstruction), false]) || (_patient getVariable [QEGVAR(airway,obstruction), false] && _patient getVariable [QEGVAR(airway,overstretch), false])) && !(_patient getVariable [QEGVAR(airway,occluded), false]);
+private _misplaced = GET_AIRWAY_PLACEMENT(_patient) == AIRWAY_PLACEMENT_INCORRECT;
+private _airwaySecure = !_misplaced && {(_patient getVariable [QEGVAR(airway,airway), false] && !(_patient getVariable [QEGVAR(airway,occluded), false]))};
+private _airwayClear = !_misplaced && {(!(_patient getVariable [QEGVAR(airway,obstruction), false]) || (_patient getVariable [QEGVAR(airway,obstruction), false] && _patient getVariable [QEGVAR(airway,overstretch), false])) && !(_patient getVariable [QEGVAR(airway,occluded), false])};
 private _simpleSetting = (GVAR(inspectChest_enable) == 1);
 private _hintSize = 1.5;
 private _hintWidth = 10;
@@ -103,6 +104,13 @@ if (
 if (_patient getVariable [QGVAR(hemopneumothorax), false] && {!_simpleSetting}) then {
     _message = format ["%1<br />%2", _message, LLSTRING(inspectChest_internalBleeding)];
     [_patient, "quick_view", LSTRING(inspectChest_log), [[_medic] call ACEFUNC(common,getName), LLSTRING(inspectChest_internalBleeding)]] call ACEFUNC(medical_treatment,addToLog);
+};
+
+private _placementResult = [_medic, _patient, false] call EFUNC(airway,checkPlacement);
+if (_placementResult isNotEqualTo "") then {
+    _message = format ["%1<br />%2", _message, _placementResult];
+    _hintSize = _hintSize + 1;
+    _hintWidth = _hintWidth max 14;
 };
 
 [_message, _hintSize, _medic, _hintWidth] call ACEFUNC(common,displayTextStructured);

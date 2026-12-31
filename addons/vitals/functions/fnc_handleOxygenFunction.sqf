@@ -48,9 +48,19 @@ private _previousCyclePaco2 = (_bloodGas select 0);
 // PaO2 is calculated from its previous value, so a nil or NaN would otherwise persist forever
 private _previousCyclePao2 = _bloodGas param [1, DEFAULT_PAO2, [0]];
 if (!finite _previousCyclePao2) then { _previousCyclePao2 = DEFAULT_PAO2; };
+
+// A misplaced King LT, or one that still has to be confirmed, makes ventilating with a BVM ineffective
+private _airwayPlacement = GET_AIRWAY_PLACEMENT(_unit);
+private _airwayMisplaced = _airwayPlacement == AIRWAY_PLACEMENT_INCORRECT;
+private _airwayUnconfirmed = EGVAR(airway,requireConfirmation)
+    && {_unit getVariable [QEGVAR(airway,airway_item), ""] isEqualTo "Larynxtubus"}
+    && {!(_unit getVariable [QEGVAR(airway,placementConfirmed), false])};
+private _airwaySeal = [1, 1 - AIRWAY_LEAK_LOSS] select (_airwayPlacement == AIRWAY_PLACEMENT_LEAK);
+private _bvmInUse = !_airwayMisplaced && {!_airwayUnconfirmed} && {_unit getVariable [QEGVAR(breathing,BVMInUse), false]};
+
 private _cprActive = alive (_unit getVariable [QACEGVAR(medical,CPR_provider), objNull]);
 // When the setting is enabled, CPR without a BVM lets SpO2 recover through chest compressions alone
-private _cprAssistSpO2 = _cprActive && {EGVAR(breathing,SpO2_CPR_Rise)} && {!(_unit getVariable [QEGVAR(breathing,BVMInUse), false])};
+private _cprAssistSpO2 = _cprActive && {EGVAR(breathing,SpO2_CPR_Rise)} && {!_bvmInUse};
 
 switch (true) do {
     case ((IN_CRDC_ARRST(_unit)) && _cprAssistSpO2): {
@@ -68,8 +78,8 @@ switch (true) do {
         // When in arrest, there should be no effecive breaths but still a minimum O2 demand. Zero O2 demand would mean a dead patient. Actual ventilation is 1 to prevent issues in the gas tension functions
         _demandVentilation = MINIMUM_VENTILATION;
         _respiratoryDepression = 1;
-        _respiratoryRate = [0, 20] select (_unit getVariable [QEGVAR(breathing,BVMInUse), false]);
-        _respiratoryDepth = [0, 10] select (_unit getVariable [QEGVAR(breathing,BVMInUse), false]);
+        _respiratoryRate = [0, 20] select _bvmInUse;
+        _respiratoryDepth = [0, 10] select _bvmInUse;
         _actualVentilation = 1;
     };
     default {
@@ -77,11 +87,11 @@ switch (true) do {
         _demandVentilation = ((((_actualHeartRate * HEART_RATE_CO2_MULTIPLIER) / _anerobicPressure) + ((_previousCyclePaco2 - DEFAULT_PACO2) * 200)) max MINIMUM_VENTILATION);
 
         // Tidal Volume is modified by respiratory depth which can be supressed by opioids and pneumothroax
-        _respiratoryDepth = [((DEFAULT_RESPIRATORY_DEPTH) - (_opioidDepression / 1.5)), 10] select (_unit getVariable [QEGVAR(breathing,BVMInUse), false]);
-        private _tidalVolume = GET_KAT_SURFACE_AREA(_unit) * (_respiratoryDepth / 10);
+        _respiratoryDepth = [((DEFAULT_RESPIRATORY_DEPTH) - (_opioidDepression / 1.5)), 10] select _bvmInUse;
+        private _tidalVolume = GET_KAT_SURFACE_AREA(_unit) * (_respiratoryDepth / 10) * _airwaySeal;
 
         // Respiratory Rate Calculation
-        _respiratoryRate = [((_demandVentilation / _tidalVolume)) min MAXIMUM_RR, 20] select (_unit getVariable [QEGVAR(breathing,BVMInUse), false]);
+        _respiratoryRate = [((_demandVentilation / _tidalVolume)) min MAXIMUM_RR, 20] select _bvmInUse;
 
         // If respiratory rate is low due to PaCO2, it starts increasing faster to compensate
         if (_previousCyclePaco2 > 50) then { _respiratoryRate = (_respiratoryRate + ((_previousCyclePaco2 - 50) * 0.2)) min MAXIMUM_RR};
@@ -115,6 +125,9 @@ if (IN_CRDC_ARRST(_unit)) then {
     _etco2 = ((((-0.0416667 * (_respiratoryRate^2)) + (3.09167 * (_respiratoryRate))) * (_respiratoryDepth / 10 )) - ((LUNG_ETCO2_DEADSPACE_MAX) * _lungInjury)) max 5;
 };
 
+// Capnography reveals a misplaced tube, and reads low when air escapes past the seal
+_etco2 = [_etco2 * _airwaySeal, 0] select _airwayMisplaced;
+
 private _externalPh = 0;
 private _pH = 7.4;
 
@@ -131,6 +144,7 @@ if (EGVAR(pharma,kidneyAction)) then {
 
 // Fractional Oxygen when breathing normal air is 0.21, 1 when breathing 100% Oxygen, and 0 when no air is being brought into the lungs
 private _fio2 = switch (true) do {
+    case (_airwayMisplaced): { 0 };
     case ((_unit getVariable [QEGVAR(airway,occluded), false]) || (_unit getVariable [QEGVAR(airway,obstruction), false])): {
         [0, DEFAULT_FIO2] select ((_unit getVariable [QEGVAR(airway,recovery), false]) || (_unit getVariable [QEGVAR(airway,overstretch), false]))
     };
@@ -141,7 +155,7 @@ private _fio2 = switch (true) do {
     // Suppressed once the graded lung-injury model is driving, otherwise it would override it.
     case ((_lungInjury <= 0) && {_unit getVariable [QEGVAR(chemical,airPoisoning), false]}): { 0 };
     case (_unit getVariable [QEGVAR(breathing,oxygenMaskActive), false]): { 0.95 };
-    case (_unit getVariable [QEGVAR(breathing,oxygenTankConnected), false]): { 1 };
+    case (!_airwayUnconfirmed && {_unit getVariable [QEGVAR(breathing,oxygenTankConnected), false]}): { 1 };
     default { DEFAULT_FIO2 };
 };
 
@@ -166,7 +180,7 @@ _pao2 = (((linearConversion[-50, 50, (_pALVo2 - _pao2), -20, 20, false]) + _pao2
 
 private _arrestPerfusion = [1, (1 * EGVAR(breathing,SpO2_PerfusionMultiplier))] select ((IN_CRDC_ARRST(_unit)) && (EGVAR(breathing,SpO2_perfusion)));
 // Scale positive PaO2 shift rate when BVM with supplemental O2 is in use
-private _bvmPositiveMultiplier = [1, EGVAR(breathing,BVMOxygen_Multiplier)] select ((_unit getVariable [QEGVAR(breathing,BVMInUse), false]) && {_unit getVariable [QEGVAR(breathing,oxygenTankConnected), false]});
+private _bvmPositiveMultiplier = [1, EGVAR(breathing,BVMOxygen_Multiplier)] select (_bvmInUse && {_unit getVariable [QEGVAR(breathing,oxygenTankConnected), false]});
 // PaO2 moves in controlled steps to prevent hard movements when Ventilation Demand spikes
 // Flooded alveoli desaturate faster than the model's baseline slew allows. Without this, severe
 // lung injury resolves before PaO2 can travel far enough to express it. Evaluates to exactly 1
