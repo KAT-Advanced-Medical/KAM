@@ -277,6 +277,15 @@
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(incorrectPlacement_desaturationRate),
+    "SLIDER",
+    [LLSTRING(SETTING_incorrectPlacement_desaturationRate), LLSTRING(SETTING_incorrectPlacement_desaturationRate_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0.1, 10, 1, 1],
+    true
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(leak_enable),
     "CHECKBOX",
     [LLSTRING(SETTING_leak_enable), LLSTRING(SETTING_leak_enable_DESC)],
@@ -291,6 +300,33 @@
     [LLSTRING(SETTING_probability_leak), LLSTRING(SETTING_probability_leak_DESC)],
     [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
     [0, 100, 15, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(leak_lowestSpO2),
+    "SLIDER",
+    [LLSTRING(SETTING_leak_lowestSpO2), LLSTRING(SETTING_leak_lowestSpO2_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [50, 100, 90, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(leak_desaturationRate),
+    "SLIDER",
+    [LLSTRING(SETTING_leak_desaturationRate), LLSTRING(SETTING_leak_desaturationRate_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0.1, 10, 1, 1],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(leak_volumeLoss),
+    "SLIDER",
+    [LLSTRING(SETTING_leak_volumeLoss), LLSTRING(SETTING_leak_volumeLoss_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0, 100, 50, 0],
     true
 ] call CBA_fnc_addSetting;
 
@@ -327,5 +363,32 @@
     [LLSTRING(SETTING_burn_insertionSuccess), LLSTRING(SETTING_burn_insertionSuccess_DESC)],
     [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
     [0, 100, 40, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(burn_rollInterval),
+    "SLIDER",
+    [LLSTRING(SETTING_burn_rollInterval), LLSTRING(SETTING_burn_rollInterval_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [1, 120, 10, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(burn_severityGain),
+    "SLIDER",
+    [LLSTRING(SETTING_burn_severityGain), LLSTRING(SETTING_burn_severityGain_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [1, 100, 35, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(burn_lungInjury),
+    "SLIDER",
+    [LLSTRING(SETTING_burn_lungInjury), LLSTRING(SETTING_burn_lungInjury_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Complications)],
+    [0, 100, 50, 0],
     true
 ] call CBA_fnc_addSetting;

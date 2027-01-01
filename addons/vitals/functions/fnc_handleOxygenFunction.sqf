@@ -55,7 +55,8 @@ private _airwayMisplaced = _airwayPlacement == AIRWAY_PLACEMENT_INCORRECT;
 private _airwayUnconfirmed = EGVAR(airway,requireConfirmation)
     && {_unit getVariable [QEGVAR(airway,airway_item), ""] isEqualTo "Larynxtubus"}
     && {!(_unit getVariable [QEGVAR(airway,placementConfirmed), false])};
-private _airwaySeal = [1, 1 - AIRWAY_LEAK_LOSS] select (_airwayPlacement == AIRWAY_PLACEMENT_LEAK);
+private _airwayLeaking = _airwayPlacement == AIRWAY_PLACEMENT_LEAK;
+private _airwaySeal = [1, (1 - EGVAR(airway,leak_volumeLoss) / 100) max 0.01] select _airwayLeaking;
 private _bvmInUse = !_airwayMisplaced && {!_airwayUnconfirmed} && {_unit getVariable [QEGVAR(breathing,BVMInUse), false]};
 
 private _cprActive = alive (_unit getVariable [QACEGVAR(medical,CPR_provider), objNull]);
@@ -178,6 +179,18 @@ private _pao2 = (DEFAULT_PAO2 - ((DEFAULT_ECB / ((GET_BODY_FLUID(_unit) select 0
 // PaO2 is shifted by the difference between PALVO2 and PaO2, capped by PALVO2
 _pao2 = (((linearConversion[-50, 50, (_pALVo2 - _pao2), -20, 20, false]) + _pao2) min _pALVo2) max 0;
 
+// Air escaping past a leaking King LT limits the SpO2 that can be reached, this is the inverse of the dissociation curve below
+if (_airwayLeaking && {EGVAR(airway,leak_lowestSpO2) < 100}) then {
+    private _leakSaturation = EGVAR(airway,leak_lowestSpO2) / 100;
+    _pao2 = _pao2 min ((25 - (((_pH / DEFAULT_PH) - 1) * 150)) * ((_leakSaturation / (1 - _leakSaturation)) ^ (1 / 2.7)));
+};
+
+private _airwayDesatMultiplier = switch (_airwayPlacement) do {
+    case AIRWAY_PLACEMENT_INCORRECT: {EGVAR(airway,incorrectPlacement_desaturationRate)};
+    case AIRWAY_PLACEMENT_LEAK: {EGVAR(airway,leak_desaturationRate)};
+    default {1};
+};
+
 private _arrestPerfusion = [1, (1 * EGVAR(breathing,SpO2_PerfusionMultiplier))] select ((IN_CRDC_ARRST(_unit)) && (EGVAR(breathing,SpO2_perfusion)));
 // Scale positive PaO2 shift rate when BVM with supplemental O2 is in use
 private _bvmPositiveMultiplier = [1, EGVAR(breathing,BVMOxygen_Multiplier)] select (_bvmInUse && {_unit getVariable [QEGVAR(breathing,oxygenTankConnected), false]});
@@ -187,7 +200,7 @@ private _bvmPositiveMultiplier = [1, EGVAR(breathing,BVMOxygen_Multiplier)] sele
 // at zero injury, so no other cause of hypoxia is affected.
 private _lungDesatMultiplier = 1 + (_lungInjury * EGVAR(breathing,lungInjury_desatRate));
 
-_pao2 = if (_previousCyclePao2 != _pao2) then { ([ (_previousCyclePao2 - ((PAO2_MAX_CHANGE * EGVAR(breathing,SpO2_MultiplyNegative) * _arrestPerfusion * _lungDesatMultiplier) * _deltaT)) , (_previousCyclePao2 + ((PAO2_MAX_CHANGE * EGVAR(breathing,SpO2_MultiplyPositive) * _bvmPositiveMultiplier) * _deltaT))] select ((_previousCyclePao2 - _pao2) < 0)) } else { _pao2 };
+_pao2 = if (_previousCyclePao2 != _pao2) then { ([ (_previousCyclePao2 - ((PAO2_MAX_CHANGE * EGVAR(breathing,SpO2_MultiplyNegative) * _arrestPerfusion * _lungDesatMultiplier * _airwayDesatMultiplier) * _deltaT)) , (_previousCyclePao2 + ((PAO2_MAX_CHANGE * EGVAR(breathing,SpO2_MultiplyPositive) * _bvmPositiveMultiplier) * _deltaT))] select ((_previousCyclePao2 - _pao2) < 0)) } else { _pao2 };
 
 // Oxy-Hemo Dissociation Curve, driven by PaO2 with shaping done by pH.
 private _o2Sat = (((_pao2 max 1)^2.7 / ((25 - (((_pH / DEFAULT_PH) - 1) * 150))^2.7 + _pao2^2.7))) min 0.999;
