@@ -229,7 +229,7 @@ A feature introduced by this mod enables you to find all the medical-related ite
 * **Stethoscope:** Allows the diagnosis of thorax injuries.  
   * *Condition:* - | *Action:* Torso
   * *Classname:* `kat_stethoscope`
-* **Pulse Oximeter:** Monitors PR and SpO2.  
+* **Pulse Oximeter:** Monitors PR and SpO2. Unreliable after severe blood loss.  
   * *Condition:* No active pulse oximeter on patient’s body | *Action:* Limbs
   * *Classname:* `kat_Pulseoximeter`
 * **Nasall Cannula:** Monitors ETCo2 and Respiratory Rate when a Vitals Monitor is attached.  

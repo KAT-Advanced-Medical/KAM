@@ -4157,5 +4157,81 @@
             <Japanese>聴診器で心拍数を測定するのにかかる時間</Japanese>
             <Turkish>Stethoscope ile kalp atım hızını ölçmek için gereken süre</Turkish>
         </Key>
+        <Key ID="STR_KAT_Circulation_SubCategory_Centralisation">
+            <English>Circulatory Centralisation</English>
+            <Polish>Centralizacja krążenia</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_enable">
+            <English>Enable circulatory centralisation</English>
+            <Polish>Włącz centralizację krążenia</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_enable_DESC">
+            <English>Blood loss reduces the circulation in the fingers, so pulse oximeters can show wrong values or no reading although the patient has a pulse</English>
+            <Polish>Utrata krwi osłabia krążenie w palcach, przez co pulsoksymetr może pokazywać błędne wartości lub nie dawać odczytu mimo obecnego tętna</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_threshold">
+            <English>Blood loss threshold</English>
+            <Polish>Próg utraty krwi</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_threshold_DESC">
+            <English>Blood loss in percent at which the peripheral circulation starts to deteriorate</English>
+            <Polish>Utrata krwi w procentach, od której krążenie obwodowe zaczyna się pogarszać</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_probability">
+            <English>Probability of failed readings</English>
+            <Polish>Prawdopodobieństwo błędnego odczytu</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_probability_DESC">
+            <English>Chance in percent that a pulse oximeter is unreliable or has no signal, rolled repeatedly</English>
+            <Polish>Szansa w procentach, że pulsoksymetr poda błędny odczyt lub straci sygnał, losowana wielokrotnie</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_scaleWithBloodLoss">
+            <English>Scale probability with blood loss</English>
+            <Polish>Skaluj prawdopodobieństwo z utratą krwi</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_scaleWithBloodLoss_DESC">
+            <English>The probability rises from zero at the threshold to the configured value at critical blood loss. When disabled, it always has the configured value</English>
+            <Polish>Prawdopodobieństwo rośnie od zera na progu do ustawionej wartości przy krytycznej utracie krwi. Po wyłączeniu zawsze ma ustawioną wartość</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_recoveryTime">
+            <English>Recovery time</English>
+            <Polish>Czas powrotu odczytu</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_recoveryTime_DESC">
+            <English>Seconds until pulse oximeters work again after blood loss falls below the threshold. 0 for immediate recovery</English>
+            <Polish>Sekundy do powrotu działania pulsoksymetru, gdy utrata krwi spadnie poniżej progu. 0 oznacza natychmiast</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_criticalLoss">
+            <English>Critical blood loss</English>
+            <Polish>Krytyczna utrata krwi</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_criticalLoss_DESC">
+            <English>Blood loss in percent at which the effect is strongest. Always at least 1 percent above the threshold</English>
+            <Polish>Utrata krwi w procentach, przy której efekt jest najsilniejszy. Zawsze co najmniej 1 procent powyżej progu</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_noSignal">
+            <English>Probability of losing the signal</English>
+            <Polish>Prawdopodobieństwo utraty sygnału</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_noSignal_DESC">
+            <English>Chance in percent that a failed reading at critical blood loss shows no value at all instead of a wrong one. Lower with less blood loss</English>
+            <Polish>Szansa w procentach, że błędny odczyt przy krytycznej utracie krwi nie pokaże żadnej wartości zamiast złej. Mniejsza przy mniejszej utracie krwi</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_maxError">
+            <English>Largest error of unreliable readings</English>
+            <Polish>Największy błąd odczytu</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_maxError_DESC">
+            <English>Percentage points that an unreliable SpO2 reading can be too low at most</English>
+            <Polish>Maksymalna liczba punktów procentowych, o którą błędny odczyt SpO2 może być zaniżony</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_rollInterval">
+            <English>Time between changes of the reading</English>
+            <Polish>Odstęp między zmianami odczytu</Polish>
+        </Key>
+        <Key ID="STR_KAT_Circulation_SETTING_centralisation_rollInterval_DESC">
+            <English>Seconds after which a reading can fail or work again</English>
+            <Polish>Sekundy, po których odczyt może się zepsuć lub wrócić</Polish>
+        </Key>
     </Package>
 </Project>

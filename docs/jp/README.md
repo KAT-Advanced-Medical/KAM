@@ -44,6 +44,7 @@ Below is the directory of the local documentation guides for each module of the 
 ### ❤️ Cardiovascular System & Cardiac Arrest
 *   [**Cardiac Arrest & H&T Conditions**](Cardiac/01_cardiac_arrest.md) — Reversible arrest causes (Hypovolemia, Hypoxia, Acidosis, Tension Pneumothorax, Tamponade).
 *   [**Cardiac Arrest Treatment & AED Manual**](Cardiac/02_aed_manual.md) — Rhythms (VT, VF, PEA, Asystole), EKG monitor readings, CPR, and step-by-step AED/AED-X manual.
+*   [**Circulatory Centralisation**](Cardiac/03_circulatory_centralisation.md) — Why pulse oximeters read too low or show no value after severe blood loss, and how to assess the patient without them.
 
 ### 🧪 Pharmacy & Renal System
 *   [**Fluids & Blood Compatibility**](Pharmacy/03_fluids.md) — Detailed properties of Saline, Plasma, and Blood (volume, pH adjustments, clotting factors), blood group compatibility matrices, and blood poisoning/CWMP mechanics.

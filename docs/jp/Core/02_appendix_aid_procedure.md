@@ -15,6 +15,7 @@ This procedure is an example of the steps required to bring an unconscious patie
 {% step %}
 ### Monitor Vital Signs
 *   Establish a baseline by monitoring vitals using the AED X-series monitor, or place a Pulse Oximeter on a limb without a tourniquet. (You may skip this step if equipment is unavailable).
+*   After severe blood loss a pulse oximeter may show `---` although the patient has a pulse. **Check the pulse by hand** *(see [Circulatory Centralisation](../Cardiac/03_circulatory_centralisation.md))*.
 {% endstep %}
 
 {% step %}

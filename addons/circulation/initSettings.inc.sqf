@@ -608,3 +608,84 @@
     [0.1, 30, 8, 1],
     true
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_enable),
+    "CHECKBOX",
+    [LLSTRING(SETTING_centralisation_enable), LLSTRING(SETTING_centralisation_enable_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [true],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_threshold),
+    "SLIDER",
+    [LLSTRING(SETTING_centralisation_threshold), LLSTRING(SETTING_centralisation_threshold_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [5, 60, 20, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_probability),
+    "SLIDER",
+    [LLSTRING(SETTING_centralisation_probability), LLSTRING(SETTING_centralisation_probability_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [0, 100, 80, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_scaleWithBloodLoss),
+    "CHECKBOX",
+    [LLSTRING(SETTING_centralisation_scaleWithBloodLoss), LLSTRING(SETTING_centralisation_scaleWithBloodLoss_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [true],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_criticalLoss),
+    "SLIDER",
+    [LLSTRING(SETTING_centralisation_criticalLoss), LLSTRING(SETTING_centralisation_criticalLoss_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [10, 70, 40, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_noSignal),
+    "SLIDER",
+    [LLSTRING(SETTING_centralisation_noSignal), LLSTRING(SETTING_centralisation_noSignal_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [0, 100, 100, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_maxError),
+    "SLIDER",
+    [LLSTRING(SETTING_centralisation_maxError), LLSTRING(SETTING_centralisation_maxError_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [3, 50, 15, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_rollInterval),
+    "SLIDER",
+    [LLSTRING(SETTING_centralisation_rollInterval), LLSTRING(SETTING_centralisation_rollInterval_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [1, 120, 10, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(centralisation_recoveryTime),
+    "SLIDER",
+    [LLSTRING(SETTING_centralisation_recoveryTime), LLSTRING(SETTING_centralisation_recoveryTime_DESC)],
+    [CBA_SETTINGS_CAT, LSTRING(SubCategory_Centralisation)],
+    [0, 300, 30, 0],
+    true
+] call CBA_fnc_addSetting;

@@ -78,7 +78,7 @@ Analyze the heart rhythm again after administering the shock or after 2 minutes 
 AED-X has all the options of regular AED and can be used accordingly. It is a more sophisticated tool though as it enables the following:
 
 * Manual charging and disarming (Advanced Treatment section)  
-* Vitals Monitor (accessed through Examine Patient section or attached separately through ACE interaction) which combines all options necessary for the AED usage and heart’s electrical activity view.
+* Vitals Monitor (accessed through Examine Patient section or attached separately through ACE interaction) which combines all options necessary for the AED usage and heart’s electrical activity view. SpO2 and PR can show `---` after severe blood loss, see [Circulatory Centralisation](03_circulatory_centralisation.md).
 
 [image42]: ../../assets/image42.png
 [image43]: ../../assets/image43.png

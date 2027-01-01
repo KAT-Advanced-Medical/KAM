@@ -131,7 +131,7 @@ private _dlg = uiNamespace getVariable ["KAT_Circulation_AEDX_Monitor_Display", 
         } else {
            if (GVAR(PulseRateReady)) then {
                 GVAR(PulseRateReady) = false;
-                private _pr = GVAR(AEDX_MonitorTarget_Title) getVariable [QACEGVAR(medical,heartRate), 0];
+                private _pr = ([GVAR(AEDX_MonitorTarget_Title)] call FUNC(getPulseOximeterReading)) select 0;
 
                 if (_pr > 0) then {
                     private _delay = 60/_pr;
@@ -194,6 +194,7 @@ private _dlg = uiNamespace getVariable ["KAT_Circulation_AEDX_Monitor_Display", 
     private _pr = 0;
     private _bp = [0,0];
     private _spO2 = 0;
+    private _hasSignal = true;
 
     if !(GVAR(CPRDisplayActive)) exitWith {
         [_idPFH] call CBA_fnc_removePerFrameHandler;
@@ -249,15 +250,17 @@ private _dlg = uiNamespace getVariable ["KAT_Circulation_AEDX_Monitor_Display", 
     if (HAS_TOURNIQUET_APPLIED_ON(GVAR(AEDX_MonitorTarget_Title),_partIndex)) then {
         _bp = [0,0];
     } else {
-        _spO2 = GET_KAT_SPO2(GVAR(AEDX_MonitorTarget_Title));
-        _pr = GVAR(AEDX_MonitorTarget_Title) getVariable [QACEGVAR(medical,heartRate), 0];
+        private _reading = [GVAR(AEDX_MonitorTarget_Title)] call FUNC(getPulseOximeterReading);
+        _pr = _reading select 0;
+        _spO2 = _reading select 1;
+        _hasSignal = _reading select 2;
     };
 
     if (_pads) then {
         (_dlg displayCtrl IDC_DISPLAY_HEARTRATE_TITLE) ctrlSetText (format["%1", round(_hr)]);
         (_dlg displayCtrl IDC_DISPLAY_HEARTRATE_TEXT_TITLE) ctrlSetText (LLSTRING(AEDX_Monitor_HR));
     } else {
-        (_dlg displayCtrl IDC_DISPLAY_HEARTRATE_TITLE) ctrlSetText (format["%1", round(_pr)]);
+        (_dlg displayCtrl IDC_DISPLAY_HEARTRATE_TITLE) ctrlSetText (["---", format ["%1", round(_pr)]] select _hasSignal);
         (_dlg displayCtrl IDC_DISPLAY_HEARTRATE_TEXT_TITLE) ctrlSetText (LLSTRING(AEDX_Monitor_PR));
     };
 
@@ -265,7 +268,7 @@ private _dlg = uiNamespace getVariable ["KAT_Circulation_AEDX_Monitor_Display", 
         (_dlg displayCtrl IDC_DISPLAY_BLOODPRESSURE_T_TITLE) ctrlSetText (format["%1", round(_bp select 1)]);
         (_dlg displayCtrl IDC_DISPLAY_BLOODPRESSURE_B_TITLE) ctrlSetText (format["%1", round(_bp select 0)]);
         (_dlg displayCtrl IDC_DISPLAY_BLOODPRESSURE_M_TITLE) ctrlSetText (format["(%1)", round(((_bp select 1) - (_bp select 0))/3 + (_bp select 0))]);
-        (_dlg displayCtrl IDC_DISPLAY_SPO2_TITLE) ctrlSetText (format["%1", round(_spO2)]);
+        (_dlg displayCtrl IDC_DISPLAY_SPO2_TITLE) ctrlSetText (["---", format ["%1", round(_spO2)]] select _hasSignal);
     } else {
         (_dlg displayCtrl IDC_DISPLAY_BLOODPRESSURE_T_TITLE) ctrlSetText "---";
         (_dlg displayCtrl IDC_DISPLAY_BLOODPRESSURE_B_TITLE) ctrlSetText "---";
