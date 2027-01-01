@@ -168,7 +168,7 @@ GVAR(PulseRateReady) = true;
         } else {
             if (GVAR(PulseRateReady)) then {
                 GVAR(PulseRateReady) = false;
-                private _pr = GVAR(AEDX_MonitorTarget) getVariable [QACEGVAR(medical,heartRate), 0];
+                private _pr = ([GVAR(AEDX_MonitorTarget)] call FUNC(getPulseOximeterReading)) select 0;
 
                 if (_pr > 0) then {
                     private _delay = 60/_pr;
@@ -231,6 +231,7 @@ GVAR(PulseRateReady) = true;
     private _pr = 0;
     private _bp = [0,0];
     private _spO2 = 0;
+    private _hasSignal = true;
 
     if (isNull _dlg) exitWith {
         [_idPFH] call CBA_fnc_removePerFrameHandler;
@@ -286,15 +287,17 @@ GVAR(PulseRateReady) = true;
     if (HAS_TOURNIQUET_APPLIED_ON(GVAR(AEDX_MonitorTarget),_partIndex)) then {
         _bp = [0,0];
     } else {
-        _spO2 = GET_KAT_SPO2(GVAR(AEDX_MonitorTarget));
-        _pr = GVAR(AEDX_MonitorTarget) getVariable [QACEGVAR(medical,heartRate), 0];
+        private _reading = [GVAR(AEDX_MonitorTarget)] call FUNC(getPulseOximeterReading);
+        _pr = _reading select 0;
+        _spO2 = _reading select 1;
+        _hasSignal = _reading select 2;
     };
 
     if (_pads) then {
         ctrlSetText [IDC_DISPLAY_HEARTRATE, format["%1", round(_hr)]];
         ctrlSetText [IDC_DISPLAY_HEARTRATE_TEXT, LLSTRING(AEDX_Monitor_HR)];
     } else {
-        ctrlSetText [IDC_DISPLAY_HEARTRATE, format["%1", round(_pr)]];
+        ctrlSetText [IDC_DISPLAY_HEARTRATE, ["---", format ["%1", round(_pr)]] select _hasSignal];
         ctrlSetText [IDC_DISPLAY_HEARTRATE_TEXT, LLSTRING(AEDX_Monitor_PR)];
     };
 
@@ -302,7 +305,7 @@ GVAR(PulseRateReady) = true;
         ctrlSetText [IDC_DISPLAY_BLOODPRESSURE_T, format["%1", round(_bp select 1)]];
         ctrlSetText [IDC_DISPLAY_BLOODPRESSURE_B, format["%1", round(_bp select 0)]];
         ctrlSetText [IDC_DISPLAY_BLOODPRESSURE_M, format["(%1)", round(((_bp select 1) - (_bp select 0))/3 + (_bp select 0))]];
-        ctrlSetText [IDC_DISPLAY_SPO2, format["%1", round(_spO2)]];
+        ctrlSetText [IDC_DISPLAY_SPO2, ["---", format ["%1", round(_spO2)]] select _hasSignal];
     } else {
         ctrlSetText [IDC_DISPLAY_BLOODPRESSURE_T, "---"];
         ctrlSetText [IDC_DISPLAY_BLOODPRESSURE_B, "---"];

@@ -38,16 +38,16 @@ _patient setVariable [QGVAR(PulseOximeter_Attached), _attachedPulseOximeter, tru
         [_patient, "quick_view", LSTRING(pulseoxi_Log)] call EFUNC(circulation,removeLog);
     };
 
-    private _HR = GET_HEART_RATE(_patient);
-    private _SpO2 = GET_KAT_SPO2(_patient);
+    ([_patient] call EFUNC(circulation,getPulseOximeterReading)) params ["_HR", "_SpO2", "_hasSignal"];
 
     if (([_patient,_bodyPart] call ACEFUNC(medical_treatment,hasTourniquetAppliedTo))) then {
         _HR = 0;
         _SpO2 = 0;
+        _hasSignal = true;
     };
 
     [_patient, "quick_view", LSTRING(pulseoxi_Log)] call EFUNC(circulation,removeLog);
-    [_patient, "quick_view", LSTRING(pulseoxi_Log), [round _HR, round _SpO2]] call ACEFUNC(medical_treatment,addToLog);
+    [_patient, "quick_view", LSTRING(pulseoxi_Log), ([["---", "---"], [round _HR, round _SpO2]] select _hasSignal)] call ACEFUNC(medical_treatment,addToLog);
 }, 1, [_patient, _bodyPart]] call CBA_fnc_addPerFrameHandler;
 
 [{
@@ -57,7 +57,7 @@ _patient setVariable [QGVAR(PulseOximeter_Attached), _attachedPulseOximeter, tru
         [_idPFH] call CBA_fnc_removePerFrameHandler;
     };
 
-    private _SpO2 = GET_KAT_SPO2(_patient);
+    private _SpO2 = ([_patient] call EFUNC(circulation,getPulseOximeterReading)) select 1;
 
     if (([_patient,_bodyPart] call ACEFUNC(medical_treatment,hasTourniquetAppliedTo))) then {
         _SpO2 = 0;

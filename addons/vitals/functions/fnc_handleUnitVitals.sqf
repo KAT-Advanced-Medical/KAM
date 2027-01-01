@@ -41,6 +41,9 @@ if (_syncValues) then {
 private _bloodVolume = ([_unit, _deltaT, _syncValues] call EFUNC(pharma,getBloodVolumeChange));
 _unit setVariable [VAR_BLOOD_VOL, _bloodVolume, _syncValues];
 
+// Blood loss reduces the peripheral perfusion that pulse oximeters rely on
+[_unit, _bloodVolume] call EFUNC(circulation,updatePeripheralPerfusion);
+
 // Enviromental Impact (Altitude, Temperature, Pressure)
 private _baroPressure = 760;
 private _temperature = DEFAULT_TEMPERATURE;

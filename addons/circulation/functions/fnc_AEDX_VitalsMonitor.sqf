@@ -63,6 +63,7 @@ if (_patient getVariable ["kat_AEDXPatient_PFH", -1] isEqualTo -1) then {
         private _pr = 0;
         private _bp = [0,0];
         private _spO2 = 0;
+        private _hasSignal = true;
 
         private _hasEtco2Monitor = ["_HasEtco2Monitor",""] select (_patient getVariable [QEGVAR(breathing,etco2Monitor),[]] isEqualTo []); //check for etco2 monitoring apparatus
         _hasEtco2Monitor = ["",_hasEtco2Monitor] select (EGVAR(breathing,Etco2_Enabled)); //check etco2 monitoring is enabled
@@ -90,8 +91,14 @@ if (_patient getVariable ["kat_AEDXPatient_PFH", -1] isEqualTo -1) then {
             _bp = [0,0];
             _pr = 0;
         } else {
-            _spO2 = GET_KAT_SPO2(_patient);
+            private _reading = [_patient] call FUNC(getPulseOximeterReading);
+            _spO2 = _reading select 1;
+            _hasSignal = _reading select 2;
         };
+
+        // The pulse rate is only shown without pads, and then comes from the pulse oximeter
+        private _prText = ["---", round _pr] select _hasSignal;
+        private _spO2Text = ["---", round _spO2] select _hasSignal;
 
         private _etco2 = GET_ETCO2(_patient);
         private _breathrate = GET_BREATHING_RATE(_patient);
@@ -99,12 +106,12 @@ if (_patient getVariable ["kat_AEDXPatient_PFH", -1] isEqualTo -1) then {
         // List vitals depending on if AED pads and vitals monitoring (pressure cuff + pulse oximeter) is connected
         if (_patient getVariable [QGVAR(AED_X_VitalsMonitor_Connected), false] && _patient getVariable [QGVAR(DefibrillatorPads_Connected), false]) then {
             // heart rate, systolic / diastolic, spO2, etco2, respiratory rate
-            [_patient, "quick_view", LSTRING(VitalsMonitor_StatusLog)+_hasEtco2Monitor, [round(_hr), round(_bp select 1), round(_bp select 0), round(_spO2), round(_etco2), round(_breathrate)]] call ACEFUNC(medical_treatment,addToLog);
+            [_patient, "quick_view", LSTRING(VitalsMonitor_StatusLog)+_hasEtco2Monitor, [round(_hr), round(_bp select 1), round(_bp select 0), _spO2Text, round(_etco2), round(_breathrate)]] call ACEFUNC(medical_treatment,addToLog);
         } else {
             if (_patient getVariable [QGVAR(DefibrillatorPads_Connected), false]) then {
                 [_patient, "quick_view", LSTRING(VitalsMonitor_VMInactive_StatusLog)+_hasEtco2Monitor, [round(_hr), round(_etco2), round(_breathrate)]] call ACEFUNC(medical_treatment,addToLog);
             } else {
-                [_patient, "quick_view", LSTRING(VitalsMonitor_VMActive_StatusLog)+_hasEtco2Monitor, [round(_pr), round(_bp select 1), round(_bp select 0), round(_spO2), round(_etco2), round(_breathrate)]] call ACEFUNC(medical_treatment,addToLog);
+                [_patient, "quick_view", LSTRING(VitalsMonitor_VMActive_StatusLog)+_hasEtco2Monitor, [_prText, round(_bp select 1), round(_bp select 0), _spO2Text, round(_etco2), round(_breathrate)]] call ACEFUNC(medical_treatment,addToLog);
             };
         };
 
@@ -296,7 +303,7 @@ if (_patient getVariable [QGVAR(AED_X_VitalsMonitor_Connected), false] && {(_pat
         if (_patient getVariable [QGVAR(DefibrillatorInUse), false] || !(_patient getVariable [QGVAR(AED_X_VitalsMonitor_VolumePatient), false])) then {
         } else {
             private _hr = _patient getVariable [QACEGVAR(medical,heartRate), 80];
-            private _spO2 = GET_KAT_SPO2(_patient);
+            private _spO2 = ([_patient] call FUNC(getPulseOximeterReading)) select 1;
             if (_spO2 < GVAR(AED_X_Monitor_SpO2Warning) || _tourniquetApplied) then {
                 playSound3D [QPATHTOF_SOUND(sounds\spo2warning.wav), _soundSource, false, getPosASL _soundSource, 5, 1, 15];
             };

@@ -40,5 +40,9 @@ _patient setVariable [QEGVAR(pharma,ABGmenuShow), false, true];
 _patient setVariable [QGVAR(ht), [], true];
 _patient setVariable [QGVAR(effusion), 0, true];
 
+_patient setVariable [QGVAR(pulseOxError), 0, true];
+_patient setVariable [QGVAR(perfusionRecoveryStart), -1];
+_patient setVariable [QGVAR(nextPerfusionRoll), 0];
+
 [_patient, true] call FUNC(updateInternalBleeding);
 

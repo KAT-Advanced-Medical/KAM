@@ -370,6 +370,11 @@
 #define VAR_BODY_FLUID                 QEGVAR(circulation,bodyFluid)
 #define GET_BODY_FLUID(unit)           (unit getVariable [VAR_BODY_FLUID, DEFAULT_BODY_FLUID])
 
+// Error of pulse oximeters caused by poor peripheral perfusion.
+// 0: none, above 0: percentage points the SpO2 reads too low, PULSEOX_NO_SIGNAL: no reading at all
+#define PULSEOX_NO_SIGNAL              -1
+#define GET_PULSEOX_ERROR(unit)        (unit getVariable [QEGVAR(circulation,pulseOxError), 0])
+
 #define GET_BLOOD_VOLUME_LITERS(unit)  ((GET_BODY_FLUID(unit) select 4) / 1000)
 #define GET_BLOOD_VOLUME_ML(unit)      (GET_BODY_FLUID(unit) select 4)
 #define GET_SIMPLE_BLOOD_VOLUME(unit)  (unit getVariable [VAR_BLOOD_VOL, DEFAULT_BLOOD_VOLUME])

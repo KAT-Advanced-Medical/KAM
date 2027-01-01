@@ -24,6 +24,9 @@ if (!GVAR(ColoredLogs)) exitWith {};
 
 params ["_ctrl", "_row", "_message", "_unlocalizedMessage", "_timeStamp", "_arguments"];
 
+// Pulse oximeters without a signal log "---" instead of a number, treat it as a critical value
+_arguments = _arguments apply {[_x, 0] select (_x isEqualTo "---")};
+
 if (_unlocalizedMessage isEqualTo ELSTRING(breathing,pulseoxi_Log)) exitWith {
     if (((_arguments select 0) < 45 )
     || ((_arguments select 0) > 120 )
