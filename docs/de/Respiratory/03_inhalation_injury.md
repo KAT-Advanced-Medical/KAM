@@ -98,7 +98,7 @@ Because severity comes from how much you actually breathed, this sorts itself ou
 
 ## 🩺 Not Just Chemicals
 
-Lung injury lives in the breathing system rather than the chemical one, so anything that floods or scars the alveoli can cause it — chemical agents today, and smoke inhalation, blast lung or aspiration in future. The diagnosis and the treatment ladder above are the same whatever caused it.
+Lung injury lives in the breathing system rather than the chemical one, so anything that floods or scars the alveoli can cause it — chemical agents and smoke inhalation from burns today, and blast lung or aspiration in future. Burns also make the airway swell, see [Burned Airways](01_airways_and_lungs.md). The diagnosis and the treatment ladder above are the same whatever caused it.
 
 **For mod and mission makers:** raise `kat_breathing_setLungInjury` with `[_unit, _severity, _cause]` to inflict it, or set `KAT_LungInjury_Exclusion` to `true` on a unit to opt it out entirely.
 

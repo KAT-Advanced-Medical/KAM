@@ -37,7 +37,7 @@ Below is the directory of the local documentation guides for each module of the 
 *   [**Items Featured in the Mod**](Equipment/01_medical_items.md) — Reference list of all tools, autoinjectors, diagnostics, and surgical equipment added by the mod.
 
 ### 💨 Airways & Respiratory System
-*   [**Airways Management & Lungs**](Respiratory/01_airways_and_lungs.md) — Airways status (Clear, Occluded, Obstructed), recovery position, and visual cyanosis estimation.
+*   [**Airways Management & Lungs**](Respiratory/01_airways_and_lungs.md) — Airways status (Clear, Occluded, Obstructed), King LT complications, burned airways, recovery position, and visual cyanosis estimation.
 *   [**Breathing & Thorax Injuries**](Respiratory/02_breathing_injuries.md) — Pneumothorax, Tension Pneumothorax (TPTX), Hemothorax (HPTX), auscultation using the stethoscope, BVM usage, and chest inspection diagnostics.
 *   [**Inhalation & Chemical Lung Injury**](Respiratory/03_inhalation_injury.md) — Non-penetrating lung damage from chemical agents and smoke: severity bands, the EtCO2/SpO2 signature that distinguishes it from chest trauma, oxygen as a bridge, and Dexamethasone treatment.
 

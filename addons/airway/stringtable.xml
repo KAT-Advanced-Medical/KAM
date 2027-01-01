@@ -2123,8 +2123,8 @@
             <Polish>Prawdopodobieństwo urazu wdechowego</Polish>
         </Key>
         <Key ID="STR_KAT_Airway_SETTING_probability_inhalationInjury_DESC">
-            <English>Chance in percent that burn damage injures the airway. Rolled at most every 10 seconds while burning</English>
-            <Polish>Szansa w procentach, że oparzenie uszkodzi drogi oddechowe. Losowana najwyżej co 10 sekund podczas palenia się</Polish>
+            <English>Chance in percent that burn damage injures the airway. Rolled repeatedly while burning</English>
+            <Polish>Szansa w procentach, że oparzenie uszkodzi drogi oddechowe. Losowana wielokrotnie podczas palenia się</Polish>
         </Key>
         <Key ID="STR_KAT_Airway_SETTING_burn_insertionSuccess">
             <English>Insertion success with severe swelling</English>
