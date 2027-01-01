@@ -196,7 +196,7 @@ A feature introduced by this mod enables you to find all the medical-related ite
 * **Guedel Tube:** Prevents obstructions from happening.  
   * *Condition:* Unconscious, no occlusion | *Action:* Head
   * *Classname:* `kat_guedel`
-* **King LT:** Prevents obstructions and occlusions from happening.  
+* **King LT:** Prevents obstructions and occlusions from happening. Can be misplaced or leak, so check it after inserting.  
   * *Condition:* Unconscious, no occlusion | *Action:* Head
   * *Classname:* `kat_larynx`
 * **Accuvac:** A device used to remove occlusion from airways.  
@@ -226,7 +226,7 @@ A feature introduced by this mod enables you to find all the medical-related ite
 * **Chest Seal:** Dressing used for treating pneumothorax.  
   * *Condition:* - | *Action:* Torso
   * *Classname:* `kat_chestSeal`
-* **Stethoscope:** Allows the diagnosis of thorax injuries.  
+* **Stethoscope:** Allows the diagnosis of thorax injuries and confirms the placement of a King LT.  
   * *Condition:* - | *Action:* Torso
   * *Classname:* `kat_stethoscope`
 * **Pulse Oximeter:** Monitors PR and SpO2.  

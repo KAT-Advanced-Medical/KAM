@@ -14,6 +14,7 @@ if !(GVAR(enable)) exitWith {};
 }] call CBA_fnc_addEventHandler;
 
 [QEGVAR(misc,handleRespawn), LINKFUNC(handleRespawn)] call CBA_fnc_addEventHandler;
+[QACEGVAR(medical,woundReceived), LINKFUNC(handleBurn)] call CBA_fnc_addEventHandler;
 
 [QACEGVAR(medical_gui,updateInjuryListGeneral), LINKFUNC(gui_updateInjuryListGeneral)] call CBA_fnc_addEventHandler;
 [QACEGVAR(medical_gui,updateInjuryListPart), LINKFUNC(gui_updateInjuryListPart)] call CBA_fnc_addEventHandler;

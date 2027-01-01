@@ -21,6 +21,7 @@ if (!local _unit) exitWith {};
 if !(GVAR(enable)) exitWith {};
 
 // init variables
-[_unit] call FUNC(fullHealLocal);
+// Also runs when a unit wakes up, which does not heal a burned airway
+[_unit, false] call FUNC(fullHealLocal);
 
 KAT_forceWakeup = false;

@@ -55,6 +55,12 @@ if (!(_patient getVariable [QGVAR(occluded), false]) && !(_patient getVariable [
     _hintWidth = 10;
 };
 
+if (GVAR(burn_enable) && {_patient getVariable [QGVAR(burnSeverity), 0] > 0}) then {
+    _message = format ["%1<br />%2", _message, LLSTRING(AirwayStatus_Burned)];
+    _hintSize = _hintSize + 0.5;
+    _hintWidth = 17;
+};
+
 if (_patient getVariable [QEGVAR(chemical,airPoisoning), false]) exitWith {
     _message = LLSTRING(AirwayStatus_Poison);
 

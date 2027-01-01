@@ -10,7 +10,7 @@ class ACE_Medical_Treatment_Actions {
         medicRequired = 0;
         consumeItem = 0;
         callbackStart = QUOTE(_medic setVariable [ARR_3(QQGVAR(usingStethoscope),true,true)]; [ARR_2(_medic,_patient)] call FUNC(listenLungs));
-        callbackSuccess = QUOTE(_medic setVariable [ARR_3(QQGVAR(usingStethoscope),false,true)]);
+        callbackSuccess = QUOTE(_medic setVariable [ARR_3(QQGVAR(usingStethoscope),false,true)]; [ARR_2(_medic,_patient)] call EFUNC(airway,checkPlacement););
         callbackProgress = "";
         callbackFailure = QUOTE(_medic setVariable [ARR_3(QQGVAR(usingStethoscope),false,true)]);
         condition = "true";

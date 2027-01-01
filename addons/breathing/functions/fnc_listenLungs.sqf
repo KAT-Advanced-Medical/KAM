@@ -34,6 +34,11 @@ variantDelay = 0;
         [_idPFH] call CBA_fnc_removePerFrameHandler;
     };
 
+    // No breath sounds with the tube in the oesophagus, quiet ones with an insufficient seal
+    private _placement = GET_AIRWAY_PLACEMENT(_patient);
+    if (_placement == AIRWAY_PLACEMENT_INCORRECT) exitWith {};
+    if (_placement == AIRWAY_PLACEMENT_LEAK) then {_volume = _volume * 0.4};
+
     private _tension = (_patient getVariable [QGVAR(tensionpneumothorax), false] || (_patient getVariable [QGVAR(pneumothorax), 0] > 0));
     private _hemo = _patient getVariable [QGVAR(hemopneumothorax), false];
     private _crackles = (_patient getVariable [QGVAR(lungInjury), 0]) >= LUNG_INJURY_SYMPTOMATIC_MIN;

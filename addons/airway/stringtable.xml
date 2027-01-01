@@ -2038,5 +2038,157 @@
             <Finnish>Likaantuminen poistettu</Finnish>
             <Dutch>Verstopping verwijderd</Dutch>
         </Key>
+        <Key ID="STR_KAT_Airway_SubCategory_Complications">
+            <English>Airway Complications</English>
+            <Polish>Powikłania dróg oddechowych</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_Placement_Correct">
+            <English>Tube placement: equal breath sounds and chest rise</English>
+            <Polish>Położenie rurki: symetryczne szmery oddechowe i unoszenie klatki</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_Placement_Leak">
+            <English>Tube placement: weak breath sounds, air leaking past the seal</English>
+            <Polish>Położenie rurki: osłabione szmery oddechowe, nieszczelność</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_Placement_Incorrect">
+            <English>Tube placement: no breath sounds or chest rise, tube is misplaced</English>
+            <Polish>Położenie rurki: brak szmerów i unoszenia klatki, rurka źle założona</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_checkPlacement_log">
+            <English>%1 checked airway device: %2</English>
+            <Polish>%1 sprawdził(a) położenie rurki: %2</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_Insertion_Failed">
+            <English>Insertion failed, the airway is swollen</English>
+            <Polish>Nie udało się założyć, drogi oddechowe są obrzęknięte</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_Insertion_Failed_log">
+            <English>%1 failed to insert a %2</English>
+            <Polish>%1 nie zdołał(a) założyć: %2</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_AirwayStatus_Burned">
+            <English>Soot and swelling in the airway</English>
+            <Polish>Sadza i obrzęk w drogach oddechowych</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_incorrectPlacement_enable">
+            <English>Enable incorrect placement</English>
+            <Polish>Włącz nieprawidłowe założenie</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_incorrectPlacement_enable_DESC">
+            <English>A King LT can end up in the oesophagus, which prevents ventilation until it is removed and inserted again</English>
+            <Polish>Rurka King LT może trafić do przełyku, co uniemożliwia wentylację do czasu jej usunięcia i ponownego założenia</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_probability_incorrectPlacement">
+            <English>Probability of incorrect placement</English>
+            <Polish>Prawdopodobieństwo nieprawidłowego założenia</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_probability_incorrectPlacement_DESC">
+            <English>Chance in percent that a King LT is inserted into the oesophagus</English>
+            <Polish>Szansa w procentach, że rurka King LT trafi do przełyku</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_enable">
+            <English>Enable airway leakage</English>
+            <Polish>Włącz nieszczelność</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_enable_DESC">
+            <English>A King LT can have an insufficient seal, which reduces ventilation until it is removed and inserted again</English>
+            <Polish>Rurka King LT może być nieszczelna, co osłabia wentylację do czasu jej usunięcia i ponownego założenia</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_probability_leak">
+            <English>Probability of an insufficient seal</English>
+            <Polish>Prawdopodobieństwo nieszczelności</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_probability_leak_DESC">
+            <English>Chance in percent that a correctly placed King LT leaks</English>
+            <Polish>Szansa w procentach, że prawidłowo założona rurka King LT będzie nieszczelna</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_requireConfirmation">
+            <English>Require confirmation of placement</English>
+            <Polish>Wymagaj potwierdzenia położenia</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_requireConfirmation_DESC">
+            <English>Ventilating through a King LT with a BVM has no effect until its placement was checked with a stethoscope or by inspecting the chest</English>
+            <Polish>Wentylacja workiem przez rurkę King LT nie działa, dopóki jej położenie nie zostanie sprawdzone stetoskopem lub oględzinami klatki</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_enable">
+            <English>Enable burn-related complications</English>
+            <Polish>Włącz powikłania po oparzeniach</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_enable_DESC">
+            <English>Burns can cause inhalation injury and airway swelling, which makes inserting airway devices harder</English>
+            <Polish>Oparzenia mogą powodować uraz wdechowy i obrzęk dróg oddechowych, który utrudnia zakładanie rurek</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_probability_inhalationInjury">
+            <English>Probability of inhalation injury</English>
+            <Polish>Prawdopodobieństwo urazu wdechowego</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_probability_inhalationInjury_DESC">
+            <English>Chance in percent that burn damage injures the airway. Rolled repeatedly while burning</English>
+            <Polish>Szansa w procentach, że oparzenie uszkodzi drogi oddechowe. Losowana wielokrotnie podczas palenia się</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_insertionSuccess">
+            <English>Insertion success with severe swelling</English>
+            <Polish>Skuteczność zakładania przy ciężkim obrzęku</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_insertionSuccess_DESC">
+            <English>Chance in percent to insert an airway device with the most severe swelling. Less severe swelling has a higher chance</English>
+            <Polish>Szansa w procentach na założenie rurki przy najcięższym obrzęku. Przy lżejszym obrzęku szansa jest większa</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_incorrectPlacement_desaturationRate">
+            <English>Desaturation speed with a misplaced tube</English>
+            <Polish>Tempo spadku saturacji przy źle założonej rurce</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_incorrectPlacement_desaturationRate_DESC">
+            <English>Multiplier for how fast SpO2 falls while a King LT is in the oesophagus</English>
+            <Polish>Mnożnik tempa spadku SpO2, gdy rurka King LT jest w przełyku</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_lowestSpO2">
+            <English>SpO2 with a leaking tube</English>
+            <Polish>SpO2 przy nieszczelnej rurce</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_lowestSpO2_DESC">
+            <English>SpO2 in percent that a patient with a leaking King LT falls to. Other injuries can lower it further. 100 to disable this limit</English>
+            <Polish>SpO2 w procentach, do którego spada pacjent z nieszczelną rurką King LT. Inne obrażenia mogą obniżyć je bardziej. 100 wyłącza to ograniczenie</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_desaturationRate">
+            <English>Desaturation speed with a leaking tube</English>
+            <Polish>Tempo spadku saturacji przy nieszczelnej rurce</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_desaturationRate_DESC">
+            <English>Multiplier for how fast SpO2 falls while a King LT leaks</English>
+            <Polish>Mnożnik tempa spadku SpO2 przy nieszczelnej rurce King LT</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_volumeLoss">
+            <English>Air lost through a leak</English>
+            <Polish>Utrata powietrza przez nieszczelność</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_leak_volumeLoss_DESC">
+            <English>Percentage of every breath that is lost when a King LT leaks. Lowers EtCO2, and raises PaCO2 if its simulation is enabled</English>
+            <Polish>Procent każdego oddechu tracony przy nieszczelnej rurce King LT. Obniża EtCO2 i podnosi PaCO2, jeśli jego symulacja jest włączona</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_rollInterval">
+            <English>Time between inhalation injury rolls</English>
+            <Polish>Odstęp między losowaniami urazu wdechowego</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_rollInterval_DESC">
+            <English>Seconds after which a burning unit can suffer inhalation injury again</English>
+            <Polish>Sekundy, po których płonąca jednostka może ponownie doznać urazu wdechowego</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_severityGain">
+            <English>Airway swelling per injury</English>
+            <Polish>Obrzęk na każdy uraz</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_severityGain_DESC">
+            <English>Average swelling in percent added by every inhalation injury, 100 is the most severe swelling</English>
+            <Polish>Średni obrzęk w procentach dodawany przez każdy uraz wdechowy, 100 to najcięższy obrzęk</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_lungInjury">
+            <English>Lung injury from severe airway burns</English>
+            <Polish>Uraz płuc przy ciężkim oparzeniu dróg oddechowych</Polish>
+        </Key>
+        <Key ID="STR_KAT_Airway_SETTING_burn_lungInjury_DESC">
+            <English>Lung injury in percent caused by the most severe swelling, less severe swelling causes less. 0 to disable</English>
+            <Polish>Uraz płuc w procentach przy najcięższym obrzęku, lżejszy obrzęk powoduje mniejszy. 0 wyłącza</Polish>
+        </Key>
     </Package>
 </Project>

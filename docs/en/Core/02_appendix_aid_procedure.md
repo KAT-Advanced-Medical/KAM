@@ -23,6 +23,7 @@ Check the patient's airway status and treat accordingly:
 *   **Occluded** → Recovery Position → Accuvac → Head Turning
 *   **Obstructed** → Recovery Position → Head Hyperextending *(Stay close to the patient)*
 *   **Clear** → Recovery Position → King LT → Guedel Tube
+*   **After inserting a King LT** → Auscultate or Inspect Chest to confirm its placement
 {% endstep %}
 
 {% step %}

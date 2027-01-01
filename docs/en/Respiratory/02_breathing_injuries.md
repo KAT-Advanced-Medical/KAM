@@ -31,6 +31,7 @@ Thorax injuries cause rapid oxygen saturation (SpO2) desaturation even if the pa
 *   **Standard Mode:** Chest injuries are listed directly in the patient's chest overview.
 *   **Hardcore Mode:** To diagnose a thorax injury, medics must equip a **Stethoscope**, select the patient's chest, and use the **"Auscultate"** action to listen to the breath sounds.
 *   **Diagnosis Tip:** Auscultating twice increases the accuracy of identifying the specific audio profile (e.g. short breath vs. cracking sounds).
+*   **King LT:** Auscultating also tells you whether the tube is placed correctly — see [King LT Complications](01_airways_and_lungs.md).
 *   **Crackles:** Wet, fine popping indicates **inhalation injury**, not chest trauma — see [Inhalation & Chemical Lung Injury](03_inhalation_injury.md).
 
 ---
@@ -41,7 +42,7 @@ Medics can assess breathing quickly using two actions on the patient's chest or 
 
 ### 1. Inspect Chest
 *   **Chest rise and fall observed:** Regular breathing.
-*   **No chest movement:** Not breathing (dead, cardiac arrest, or total occlusion/obstruction).
+*   **No chest movement:** Not breathing (dead, cardiac arrest, total occlusion/obstruction, or a misplaced King LT).
 *   **Uneven chest rise and fall:** Active Pneumothorax (PTX).
 *   **Chest sides are uneven:** PTX, TPTX, or HPTX and not breathing.
 *   **Skin is rigid, looks bruised:** Active Hemothorax (HPTX).
@@ -51,7 +52,7 @@ Medics can assess breathing quickly using two actions on the patient's chest or 
 *   **Normal:** No issues present.
 *   **Shallow:** Pneumothorax or mild inhalation injury present.
 *   **Very Shallow:** Severe pneumothorax, or inhalation injury at pneumonitis level or worse.
-*   **None:** The patient has no pulse/is dead, has an occluded/obstructed airway, or has a severe Tension Pneumothorax/Hemothorax.
+*   **None:** The patient has no pulse/is dead, has an occluded/obstructed airway, has a misplaced King LT, or has a severe Tension Pneumothorax/Hemothorax.
 *   **Fruity / Harsh Metallic Breath:** Indicates kidney failure (see **Kidney Function**).
 
 **Glossary of terms:**  

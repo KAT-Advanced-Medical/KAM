@@ -21,6 +21,9 @@ params ["_medic", "_patient", "_item"];
 
 _patient setVariable [QGVAR(airway_item), "", true];
 _patient setVariable [QGVAR(airway), false, true];
+_patient setVariable [QGVAR(placement), AIRWAY_PLACEMENT_CORRECT, true];
+_patient setVariable [QGVAR(placementConfirmed), false, true];
+[_patient, "quick_view", LSTRING(checkPlacement_log)] call EFUNC(circulation,removeLog);
 _patient call FUNC(handleAirway);
 
 if (_item isEqualTo "Larynxtubus") then {
