@@ -35,6 +35,7 @@ Below is the directory of the local documentation guides for each module of the 
 
 ### 🎒 Equipment & Items
 *   [**Items Featured in the Mod**](Equipment/01_medical_items.md) — Reference list of all tools, autoinjectors, diagnostics, and surgical equipment added by the mod.
+*   [**Visible Medical Equipment**](Equipment/02_visible_equipment.md) — Equipment shown on the patient's body, client and server settings, and the placement tuner.
 
 ### 💨 Airways & Respiratory System
 *   [**Airways Management & Lungs**](Respiratory/01_airways_and_lungs.md) — Airways status (Clear, Occluded, Obstructed), recovery position, and visual cyanosis estimation.
