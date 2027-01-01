@@ -1,0 +1,15 @@
+KAT Visible Medical
+Copyright (c) AndrejStreicher (DoubleCrossSVK)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3864459315
+
+The contents of this folder (addons/visible) are an adaptation of "KAT Visible Medical" and are
+licensed under the Arma Public License Share Alike (APL-SA), like the original:
+https://www.bohemia.net/community/licenses/arma-public-license-share-alike
+
+This differs from the rest of KAT - Advanced Medical, which is licensed under the GPL 3.0.
+
+Changes made to the original:
+- Integrated into KAM as the component "visible" (prefix x\kat\addons\visible)
+- Functions, variables, settings and stringtable keys renamed to the KAT and CBA macros
+- Texture and material paths inside the models changed to the new prefix
+- Texts of the placement tuner moved to the stringtable

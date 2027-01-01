@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KAT">
+    <Package name="Visible">
+        <Key ID="STR_KAT_Visible_Action_Tuner">
+            <English>Tune medical props</English>
+            <Czech>Doladit zdravotnické pomůcky</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_cba_name">
+            <English>KAT - ADV Medical: Visible Medical</English>
+            <Czech>KAT - ADV Medical: Visible Medical</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_SubCategory_Fit">
+            <English>Uniform fit</English>
+            <Czech>Přizpůsobení uniformám</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Bandages">
+            <English>Show bandages</English>
+            <Czech>Zobrazit obvazy</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Bandages_Tooltip">
+            <English>Shows a bandage on every fully bandaged body part, until its wounds are stitched.</English>
+            <Czech>Zobrazí obvaz na každé plně obvázané části těla, dokud nejsou rány zašity.</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Distance">
+            <English>Visible distance</English>
+            <Czech>Viditelná vzdálenost</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Distance_Tooltip">
+            <English>Maximum distance (m) at which medical equipment is rendered on patients.</English>
+            <Czech>Maximální vzdálenost v metrech, do které se zdravotnické pomůcky zobrazují.</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Enabled">
+            <English>Show medical equipment on patients</English>
+            <Czech>Zobrazit zdravotnické pomůcky na pacientech</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Enabled_Tooltip">
+            <English>Shows airway tubes, BVM, AED pads, tourniquets, IVs, bandages and other equipment on the patient's body.</English>
+            <Czech>Zobrazí na těle pacienta dýchací pomůcky, BVM, elektrody AED, škrtidla, žilní vstupy, obvazy a další vybavení.</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_FitArms">
+            <English>Equipment on arms</English>
+            <Czech>Vybavení na pažích</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_FitChest">
+            <English>Equipment on the chest, without a vest</English>
+            <Czech>Vybavení na hrudi bez vesty</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_FitLegs">
+            <English>Equipment on legs</English>
+            <Czech>Vybavení na nohou</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_FitVest">
+            <English>Equipment on the chest, over a vest</English>
+            <Czech>Vybavení na hrudi přes vestu</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Fit_Tooltip">
+            <English>Offset in cm for all patients. Increase for bulkier uniforms, decrease if props float. Client-side unless forced by the server.</English>
+            <Czech>Posun v centimetrech pro všechny pacienty. Zvyšte u silnějších uniforem, snižte, pokud pomůcky odstávají. Platí jen u vás, pokud hodnotu neurčuje server.</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Tuner">
+            <English>Placement tuner</English>
+            <Czech>Úprava umístění</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Setting_Tuner_Tooltip">
+            <English>Adds an ACE interaction on units to adjust prop placement. Changes are saved locally per uniform, vest, or headgear.</English>
+            <Czech>Přidá k jednotkám ACE interakci pro úpravu umístění pomůcek. Změny se ukládají lokálně pro danou uniformu, vestu nebo pokrývku hlavy.</Czech>
+        </Key>
+        <Key ID="STR_KAT_Visible_Tuner_Changed">
+            <English>(changed)</English>
+        </Key>
+        <Key ID="STR_KAT_Visible_Tuner_Exported">
+            <English>KAT Visible Medical: your placements were copied to the clipboard and written to the .rpt log</English>
+        </Key>
+        <Key ID="STR_KAT_Visible_Tuner_Hint">
+            <English>TUNER: %1%2\nfor %3\n\npos %4\ndir %5\nup %6\nscale %7\n\nNumpad:\n4/6 X, 2/8 Y, 3/9 Z: move\n+Shift: rotate around that axis\n+Ctrl: fine steps\n+/-: scale\n/: reset item\n0: next prop\n5: export all\n.: save and exit</English>
+        </Key>
+    </Package>
+</Project>
