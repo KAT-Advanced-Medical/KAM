@@ -18,10 +18,8 @@
  * Public: No
  */
 
-// Seconds a reading stays the same before it can change
-#define PERFUSION_ROLL_INTERVAL 10
-// Blood loss in percent at which the effect is strongest
-#define PERFUSION_CRITICAL_LOSS 40
+// Smallest error of an unreliable reading in percentage points
+#define MINIMUM_ERROR 3
 
 params ["_unit", "_bloodVolume"];
 
@@ -56,15 +54,19 @@ if (_recoveryStart >= 0) then {
 };
 
 if (CBA_missionTime < (_unit getVariable [QGVAR(nextPerfusionRoll), 0])) exitWith {};
-_unit setVariable [QGVAR(nextPerfusionRoll), CBA_missionTime + PERFUSION_ROLL_INTERVAL];
+_unit setVariable [QGVAR(nextPerfusionRoll), CBA_missionTime + GVAR(centralisation_rollInterval)];
 
-private _severity = linearConversion [GVAR(centralisation_threshold), PERFUSION_CRITICAL_LOSS max (GVAR(centralisation_threshold) + 10), _bloodLoss, 0, 1, true];
+private _severity = linearConversion [GVAR(centralisation_threshold), GVAR(centralisation_criticalLoss) max (GVAR(centralisation_threshold) + 1), _bloodLoss, 0, 1, true];
 private _probability = GVAR(centralisation_probability) * ([1, _severity] select GVAR(centralisation_scaleWithBloodLoss));
 
 private _newError = 0;
 if (random 100 < _probability) then {
     // The worse the perfusion, the more often there is no signal at all
-    _newError = if (random 1 < _severity) then {PULSEOX_NO_SIGNAL} else {3 + floor random 13};
+    _newError = if (random 100 < _severity * GVAR(centralisation_noSignal)) then {
+        PULSEOX_NO_SIGNAL
+    } else {
+        MINIMUM_ERROR + floor random (GVAR(centralisation_maxError) - MINIMUM_ERROR + 1)
+    };
 };
 
 if (_newError != _error) then {
